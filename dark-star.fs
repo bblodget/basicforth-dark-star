@@ -128,9 +128,205 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 
     s ;
 
+: C@++ ( addr -- val addr+1)
+  \ fetches a byte from addr and leaves the next address on top of stack
+   DUP C@ SWAP 1+ ;
+
+
+: DecodeLevel ( level --)
+  \ walk thru 38 bytes of level data, decoding, and drawing the screen
+  \ level data is encoded in groups of 2 bits, as follows:
+  \ 00 - empty space
+  \ 01 - brick
+  \ 10 - orb
+  \ 11 - unused
+   38 * 'LevelData + 			\ address of level data in memory
+   C@++ C@++ -ROT    			\ addr robotaddr balladdr
+   16 /MOD  TO RobotRow  TO RobotCol
+   16 /MOD  TO BallRow   TO BallCol
+   0 TO Row 0 TO OrbCount
+   9 0 DO            			\ 9 rows
+     0 TO Column
+     4 0 DO          			\ 4 bytes to a row
+       C@++ SWAP     			\ get a byte of data
+       DUP         $03 AND  	\ get 000000xx from the byte
+       OVER   2 rshift $03 AND 	\ get 0000xx00 from the byte
+       2 PICK 4 rshift $03 AND 	\ get 00xx0000 from the byte
+       3 PICK 6 rshift $03 AND 	\ get xx000000 from the byte
+		 \ now decode the extracted bit patterns...
+       4 0 DO
+         CASE
+           0 OF DrawEmpty ENDOF
+           1 OF DrawBrick ENDOF
+           2 OF DrawOrb 1 +TO OrbCount ENDOF
+         ENDCASE
+         1 +TO Column
+       LOOP 
+       DROP 
+     LOOP 
+     1 +TO Row
+   LOOP
+   DROP
+   \ InfoPanel \ draw the score, # lives
+   BallRow  TO Row   BallCol TO Column  DrawBall \ set up ball 
+   RobotRow TO Row  RobotCol TO Column  DrawRobot ( set up robot) ;
+
 : on-start
     4 to sdl-scale
     s" Dark Star" sdl-title
     256 192 sdl-open ;
 : on-stop sdl-close ;
+
+\ screen level data
+HERE TO 'LevelData
+ 17 C,  30 C, \ level 1
+ 85 C,  85 C,  85 C,  85 C,  69 C,   0 C,   0 C, 145 C,  64 C,   0 C, 
+  2 C,  21 C,  64 C,   0 C,  88 C,   1 C,  64 C,  82 C,   0 C,   5 C,
+ 82 C,   8 C,   0 C, 129 C,  72 C,   0 C,  37 C,  33 C,  64 C,   5 C, 
+128 C,   9 C,  85 C,  85 C,  85 C,  85 C,
+
+ 30 C,  86 C, \ level 2
+ 16 C,  68 C,  64 C,  69 C,  64 C, 128 C,   0 C,   1 C,   1 C, 129 C, 
+128 C, 128 C,  68 C, 128 C,   8 C,  17 C,   0 C,   4 C,   8 C,   4 C, 
+ 64 C,  17 C,   8 C,   1 C,   1 C,   4 C,  64 C, 105 C,  64 C,   0 C,
+  0 C,   4 C,  16 C,  64 C,   0 C,  16 C, 
+
+ 30 C,  46 C, \ level 3
+ 85 C,  85 C,  85 C,  85 C,  64 C,   0 C,   0 C, 145 C,  64 C,  80 C, 
+  0 C,  81 C,  64 C,  96 C,   2 C,   1 C,  72 C,   0 C, 148 C,   9 C,
+ 70 C,   8 C,  36 C,  37 C,  69 C, 134 C,   8 C, 149 C,  96 C,   5 C, 
+128 C,   1 C,  85 C,  85 C,  85 C,  85 C, 
+
+125 C,  30 C, \ level 4
+ 85 C,  85 C,  85 C,  85 C,  64 C,   0 C,   0 C,  17 C,  64 C,   4 C, 
+  0 C,   1 C,  89 C, 137 C, 153 C, 153 C,  68 C,  98 C,  68 C,  69 C, 
+ 89 C, 152 C, 153 C, 153 C,  64 C,   4 C,   0 C,   1 C,  64 C,  64 C, 
+  0 C,  65 C,  85 C,  85 C,  85 C,  85 C, 
+
+ 17 C, 110 C, \ level 5
+ 21 C,  85 C,  85 C,  84 C,  64 C,  64 C,  65 C,   1 C,  65 C, 132 C, 
+130 C,  17 C,  80 C,   0 C,  65 C,   1 C,  97 C, 144 C,   0 C,   5 C, 
+ 80 C,   1 C,  33 C,   1 C, 100 C,  17 C,  16 C,  17 C,  64 C,  64 C, 
+ 36 C,  25 C,  21 C,  85 C,  85 C,  84 C, 
+
+ 65 C, 113 C, \ level 6
+  0 C,  85 C,  85 C,  85 C,   1 C,   2 C,   1 C, 137 C,   4 C,   2 C,
+  0 C,  69 C,  16 C,   2 C,   0 C,   1 C,  64 C,   2 C,   0 C,   1 C,
+ 80 C,   2 C,   4 C,   5 C,  64 C,   2 C,   0 C,  65 C,  65 C,   2 C,
+  5 C, 129 C,  85 C,  85 C,  85 C,  85 C, 
+
+115 C, 122 C, \ level 7
+ 85 C,  85 C,  85 C,  85 C,  64 C,   0 C,   0 C,   1 C,  20 C,  84 C, 
+ 24 C,  89 C,  24 C,  24 C,  68 C,  68 C,   4 C,  16 C,  84 C,  80 C, 
+ 20 C,  16 C, 100 C, 100 C,  64 C,   0 C,   0 C,   1 C,  64 C,  96 C, 
+  0 C,  25 C,  85 C,  85 C,  85 C,  85 C, 
+
+108 C,  98 C, \ level 8
+ 85 C,  85 C,  85 C,  84 C,  66 C,  80 C,   0 C,   5 C,  65 C, 129 C, 
+ 72 C,   1 C,  66 C,  81 C,  24 C,   1 C,  80 C,   1 C,  65 C, 145 C, 
+ 81 C,   0 C,   2 C,  97 C,  98 C,  64 C, 129 C,  17 C,  80 C,   0 C, 
+  0 C,   1 C,  21 C,  85 C,  85 C,  85 C, 
+
+ 30 C,  72 C, \ level 9
+  4 C,  85 C,  85 C,  84 C,  25 C, 128 C,   1 C,   1 C,  98 C,  64 C, 
+ 32 C,   4 C,  17 C,   9 C,  66 C,  65 C,  65 C, 134 C,  32 C,   9 C, 
+ 64 C,   9 C,  64 C,   4 C, 102 C,   0 C,   0 C,  16 C,  64 C,   0 C,
+  0 C,  64 C,  85 C,  85 C,  85 C,   0 C, 
+
+ 93 C,  36 C, \ level 10
+  0 C,  85 C,  85 C,  84 C,  85 C,  32 C,   0 C,   1 C,  64 C,   5 C,
+ 98 C,  73 C,  72 C,   6 C,  24 C,   4 C,  64 C,   4 C,  32 C,  73 C,
+102 C,   4 C, 144 C,  68 C,  24 C,   5 C,  65 C,  80 C,  64 C,   0 C,
+  4 C,  68 C,  21 C,  85 C,  80 C,  65 C, 
+
+ 30 C, 108 C, \ level 11
+ 85 C,  85 C,  85 C,  85 C,  64 C,   1 C,   0 C,   1 C,  65 C, 160 C, 
+  2 C, 133 C,  80 C,  32 C,  20 C,   9 C,  96 C,   6 C, 104 C,  21 C, 
+ 81 C,  64 C,  20 C,   1 C,  96 C, 146 C,   0 C,   9 C,  89 C,  80 C, 
+  4 C,   5 C,  20 C,  85 C,  85 C,  84 C, 
+
+ 17 C,  92 C, \ level 12
+ 80 C,   1 C,  65 C,  84 C,  69 C,  86 C,  21 C,  37 C,  64 C,  40 C, 
+  0 C, 129 C,  69 C,   5 C, 129 C, 145 C,  68 C, 133 C,  97 C,  65 C, 
+ 69 C,   5 C,   1 C,  17 C,  64 C,   8 C,   0 C,   1 C,  64 C,   0 C,
+ 32 C,   1 C,  85 C,  85 C,  85 C,  85 C, 
+
+ 18 C, 113 C, \ level 13
+ 21 C,  85 C,  85 C,  84 C,  65 C,   0 C,   0 C, 133 C,  68 C,   6 C, 
+  2 C,  81 C,  64 C,   0 C, 128 C,  17 C,  72 C,   0 C,   0 C,  25 C, 
+ 68 C,   0 C,  32 C,   1 C,  80 C,   0 C, 136 C,  25 C,  64 C,  64 C, 
+ 33 C,  17 C,  21 C,  85 C,  85 C,  84 C, 
+
+
+ 36 C,  50 C, \ level 14
+ 85 C,  85 C,  85 C,  85 C, 102 C,   0 C,   0 C, 153 C,  73 C,   0 C, 
+  1 C,  65 C,  64 C,   0 C,   2 C,   1 C,  64 C,   0 C,  36 C,   1 C,
+ 64 C,   2 C,   0 C,   1 C,  73 C,   0 C,   0 C,  65 C, 102 C,   0 C,
+  0 C, 153 C,  85 C,  85 C,  85 C,  85 C, 
+
+ 51 C,  76 C, \ level 15
+ 21 C,  84 C,  85 C,  84 C,  64 C,   9 C,   0 C,  33 C,  68 C, 132 C, 
+ 16 C,  33 C,  64 C,  64 C, 104 C,  97 C,  17 C,   1 C,  32 C,  17 C, 
+ 96 C,   0 C,  16 C,  97 C,  16 C,   0 C, 128 C,   4 C,  96 C,   0 C, 
+  0 C,   9 C,  21 C,  85 C,  85 C,  84 C, 
+
+ 35 C,  19 C, \ level 16
+ 85 C,  85 C,  85 C,  85 C,  80 C,  98 C,   0 C,   9 C,  96 C, 152 C, 
+  0 C,   5 C,  81 C,  80 C,   8 C,   5 C,  80 C,   2 C, 100 C,   1 C, 
+104 C,   0 C,   9 C, 129 C,  82 C,   0 C,  85 C, 129 C,  89 C,   4 C,
+  0 C,   1 C,  85 C,  85 C,  85 C,  85 C, 
+
+ 29 C, 124 C, \ level 17
+ 85 C,  85 C,  85 C,  85 C,  73 C,   0 C,   0 C,  65 C,  68 C,  38 C, 
+152 C,  17 C,  64 C,  25 C, 100 C, 129 C,  73 C,   0 C,   2 C,  65 C, 
+  66 C, 96 C,   9 C,   1 C,  68 C,  17 C, 100 C,  17 C,  64 C,  33 C, 
+128 C,   1 C,  85 C,  85 C,  85 C,  85 C, 
+
+115 C,  26 C, \ level 18
+ 85 C,  85 C,  85 C,  85 C,  72 C,   2 C,   1 C,   1 C,  65 C, 152 C, 
+  6 C,   1 C,  64 C, 100 C,   1 C, 129 C,  64 C, 129 C,   2 C,  97 C, 
+ 70 C,  64 C,  73 C,   1 C,  73 C, 132 C, 132 C,   1 C, 100 C,   4 C, 
+  0 C,  65 C,  85 C,  85 C,  85 C,  85 C, 
+
+126 C, 110 C, \ level 19
+ 85 C,  85 C,  85 C,  85 C,  96 C,  20 C,   0 C,  89 C,  68 C,  16 C, 
+  0 C,  97 C,  73 C,   2 C,  80 C, 129 C,  68 C,   1 C, 128 C,   1 C, 
+ 64 C,  16 C,  36 C,   1 C,  69 C,  36 C,  88 C,  17 C,  73 C,  24 C, 
+  0 C,  81 C,  85 C,  85 C,  85 C,  85 C, 
+
+ 77 C,  66 C, \ level 20
+ 85 C,  85 C,  85 C,  85 C,  64 C, 152 C,   0 C,   1 C,  88 C,  36 C, 
+ 88 C,   5 C,  68 C,  72 C,   4 C,  17 C,  64 C,  65 C,  65 C,   9 C, 
+ 68 C,  16 C,  33 C,  17 C,  80 C,  37 C,  24 C,  37 C,  64 C,   0 C, 
+ 38 C,   1 C,  85 C,  85 C,  85 C,  85 C, 
+
+103 C, 105 C, \ level 21
+ 85 C,  85 C,  85 C,  85 C,  69 C,  64 C,   8 C,   5 C,  64 C,  64 C, 
+  0 C,  69 C,  64 C,  88 C,   0 C,  33 C,  66 C,   0 C, 128 C, 133 C, 
+ 64 C,  16 C,   5 C,  97 C,  66 C,  32 C,   2 C,  41 C,  85 C,  85 C, 
+ 85 C,  85 C,   0 C,   0 C,   0 C,   0 C, 
+
+103 C, 105 C, \ level 22
+ 85 C,  85 C,  85 C,  85 C, 100 C,  25 C,  24 C,  17 C,  64 C,  16 C, 
+  0 C,   1 C,  96 C,  16 C,  96 C, 129 C,  81 C, 128 C,   2 C,  21 C, 
+ 72 C,  64 C,  86 C,   1 C,  64 C,   4 C,  64 C, 129 C,  85 C,  85 C, 
+ 85 C,  85 C,   0 C,   0 C,   0 C,   0 C, 
+
+103 C, 105 C, \ level 23
+ 21 C,  85 C,  85 C,  84 C,  68 C,  25 C,  24 C,  17 C,  64 C,  32 C, 
+ 64 C,   1 C,  80 C,  16 C,  33 C, 129 C,  65 C, 129 C,  10 C,  33 C, 
+ 88 C,  64 C,  82 C,   1 C,  64 C,   4 C,  64 C, 129 C,  21 C,  85 C, 
+ 85 C,  84 C,   0 C,   0 C,   0 C,   0 C, 
+
+103 C, 105 C, \ level 24
+ 85 C,  85 C,  85 C,  85 C,  64 C,   4 C,   0 C,   5 C,  69 C, 136 C, 
+  1 C, 101 C,  70 C,   0 C,  36 C,  21 C,  74 C,   9 C,  20 C,   1 C, 
+ 70 C,  33 C,   0 C,  81 C,  69 C,   0 C,  69 C, 105 C,  85 C,  85 C, 
+ 85 C,  85 C,   0 C,   0 C,   0 C,   0 C, 
+
+103 C, 105 C, \ level 25
+ 85 C,  85 C,  85 C,  85 C,  64 C,   0 C,   0 C,  17 C,  72 C,  88 C, 
+  8 C,   1 C,  64 C,  96 C, 129 C,  65 C,  72 C,   1 C,  65 C, 129 C, 
+ 70 C,   2 C,  64 C,  33 C,  69 C, 132 C,   0 C,   1 C,  85 C,  85 C, 
+ 85 C,  85 C,   0 C,   0 C,  0 C,    0 C, 
 
