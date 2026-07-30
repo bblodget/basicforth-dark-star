@@ -67,7 +67,12 @@ white CONSTANT ball-color-bg
 \ Create Level Tile Map
 create level-tile-map board-width board-height * cells allot
 
+: on-board? ( col row -- flag )
+    0 board-height within swap
+    0 board-width within and ;
+
 : level-tile ( col row -- addr)
+    2dup on-board? 0= abort" error: level-tile out of bounds."
     board-width * + cells level-tile-map + ;
 
 \ User Defined Graphics (UDG) definitions into Dictionary
@@ -229,6 +234,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
   \ determines if the current player (ball or robot) can move or not
   \ the ball can only be stopped by the wall, or the robot
   \ the robot can be stopped by the wall, the ball, or an orb
+   2dup on-board? 0= if 2drop false exit then
    level-tile @
    Ball IsPlayer? = IF 
      DUP tile-empty = SWAP tile-orb = OR
@@ -262,13 +268,9 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
      10 +TO Score
    THEN ;
 
-\ : Animate ( --)
-\    \ animates either the ball or the robot
-\    Ball IsPlayer? = IF 
-\      BallFrames Frame# CELLS + @ EXECUTE
-\    ELSE
-\      RobotFrames Frame# CELLS + @ EXECUTE
-\    THEN Frame# 1+ 4 MOD TO Frame# ;
+: Animate ( --)
+   \ animates either the ball or the robot
+   1 +to Frame# ;
 
 : ErasePlayer ( --)
   \ erase either the ball or the robot
@@ -283,28 +285,28 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
   \ move the current player to the left until it collides with something
   BEGIN GetRowCol Column 1 - Row CanMove? WHILE
      ErasePlayer -1 +TO Column
-     CheckOrb DrawPlayer SetRowCol \ Animate
+     CheckOrb DrawPlayer SetRowCol Animate
    REPEAT ;
 
 : MoveRight ( --)
   \ move the current player to the right until it collides with something
    BEGIN GetRowCol Column 1+ Row CanMove? WHILE
      ErasePlayer 1 +TO Column
-     CheckOrb DrawPlayer SetRowCol \ Animate
+     CheckOrb DrawPlayer SetRowCol Animate
    REPEAT ;
 
 : MoveDown ( --)
   \ move the current player downwards until it collides with something
    BEGIN GetRowCol Column Row 1 + CanMove? WHILE 
      ErasePlayer 1 +TO Row 
-     CheckOrb DrawPlayer SetRowCol \ Animate
+     CheckOrb DrawPlayer SetRowCol Animate
    REPEAT ;
 
 : MoveUp ( --)
   \ move the current player upwards until it collides with something
    BEGIN GetRowCol Column Row 1- CanMove? WHILE
      ErasePlayer -1 +TO Row 
-     CheckOrb DrawPlayer SetRowCol \ Animate
+     CheckOrb DrawPlayer SetRowCol Animate
    REPEAT ;
 
 0 value (dir)
@@ -418,7 +420,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 : Game ( --)
    \ main game playing logic engine
    \ DefineGraphics
-   5 to sdl-fps
+   60 to sdl-fps
    0 TO Level
    3 TO Lives
    0 TO Score
@@ -430,12 +432,11 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
      DrawBoard \ draw screen
      BEGIN 
        MovePlayer \ scan keyboard/joystick and update player
-       \ 1 +TO FrameCount FrameCount 70 MOD 0= IF 
-       \   \ every 70 frames...
-       \   Animate CheckTime
-       \ THEN
+       1 +TO FrameCount FrameCount 30 MOD 0= IF 
+           \ every 30 frames...2 per second
+           Animate CheckTime
+       THEN
        \ FlashOrbs? IF FlashOrbs THEN 
-       CheckTime
        DrawBoard
      AllOrbs? TimeLeft 4 = OR UNTIL
      \ SayEnd 
