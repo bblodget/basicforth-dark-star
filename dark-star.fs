@@ -389,7 +389,8 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 
 : GameOver ( --)
   \ called when all lives are lost
-   ." Game Over Sucker!" cr ;
+   ." Game Over Sucker!" cr 
+   sdl-close ;
 
 : Wow! ( --)
   \ you'll never see this executed!
@@ -429,9 +430,9 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
        FrameCount ClockRate   MOD 0= IF CheckTime THEN
        \ FlashOrbs? IF FlashOrbs THEN 
        DrawBoard
-     AllOrbs? TimeLeft 5 < OR UNTIL
+     AllOrbs? TimeLeft 4 <= OR UNTIL
      \ SayEnd 
-     TimeLeft 5 < IF -1 +TO Lives ELSE Bonus 1 +TO Level THEN
+     TimeLeft 4 <= IF -1 +TO Lives ELSE Bonus 1 +TO Level THEN
      Wipe
    REPEAT 
    Lives 0= IF GameOver ELSE Wow! THEN ;
