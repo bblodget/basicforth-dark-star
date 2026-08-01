@@ -343,6 +343,22 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     repeat
     (sk-dir) ;
 
+0 value (busy-ch)
+: BusyNoise ( -- )
+    snd-alloc to (busy-ch)
+    IsPlayer? if
+        200 12 0 do
+            dup 10 (busy-ch) tone-on
+            50 +
+        loop
+    else
+        750 12 0 do
+            dup 10 (busy-ch) tone-on
+            50 -
+        loop
+    then
+    drop ;
+
 : MovePlayer ( --)
     \ scan either joystick or keyboard and call appropriate movement routine
     \ JoystickMode? IF 0 JOYST ELSE ScanKeyboard THEN
@@ -355,6 +371,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
         Quit?  OF 1 to Lives 4 to TimeLeft ENDOF
         Fire?  OF
             IsPlayer? invert TO IsPlayer?
+            BusyNoise
             \ Debounce BusyNoise Completed
         ENDOF
     ENDCASE ;
@@ -405,18 +422,19 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     -1 +TO TimeLeft
     ;
 
-: Game ( --)
+: Game ( level -- )
     \ main game playing logic engine
-    \ DefineGraphics
+    \ Set the level. Displays starting at level 1
+    \ But indexed from 0.  So subtract 1 to get index.
+    1- TO Level    
+    3 TO Lives
+    0 TO Score
     4 to sdl-scale
     s" Dark Star" sdl-title
     256 192 sdl-open
     30 to sdl-fps
     sdl-fps 2/ 1 max to ClockRate
     sdl-fps 5 / 1 max to AnimateRate
-    0 TO Level
-    3 TO Lives
-    0 TO Score
     BEGIN
         Lives 0> Level 25 < AND WHILE
         \ game on...
