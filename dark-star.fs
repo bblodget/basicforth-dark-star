@@ -47,7 +47,10 @@ ti-gray CONSTANT gray
 black CONSTANT brick-color-fg
 ti-blue CONSTANT robot-color-fg
 white CONSTANT empty-color-fg
-black CONSTANT orb-color-fg
+
+\ Orb changes colors so a value instead of a constant
+black VALUE orb-color-fg
+
 ti-green CONSTANT time-bar-color-fg
 orange CONSTANT ball-color-fg
 
@@ -140,10 +143,12 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     \ reset colurs, frame count, timer etc
     0 TO FrameCount
     TimeReset TO TimeLeft
+    200 TO TimeLeft
     0 TO #Collected
     0 TO BallFrame#
     0 TO RobotFrame#
     Ball TO IsPlayer?
+    black TO orb-color-fg
     FALSE TO FlashOrbs? ;
 
 : C@++ ( addr -- val addr+1)
@@ -403,6 +408,20 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     \ 6 SCROLL 2DROP
     ;
 
+: FlashOrbs ( --) 
+    \ select a random colour for the Orbs
+    32 rnd case 
+        0 of ti-gray    TO   orb-color-fg endof
+        1 of orange     TO   orb-color-fg endof
+        2 of ti-red     TO   orb-color-fg endof
+        3 of ti-green   TO   orb-color-fg endof
+        4 of ti-blue    TO   orb-color-fg endof
+        5 of yellow     TO   orb-color-fg endof
+        6 of cyan       TO   orb-color-fg endof
+        7 of magenta    TO   orb-color-fg endof
+        \ else keep the same color
+    endcase ;
+
 : GameOver ( --)
     \ called when all lives are lost
     ." Game Over Sucker!" cr
@@ -420,6 +439,9 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 : CheckTime ( --)
     \ update Time and check if time bar should be updated
     -1 +TO TimeLeft
+    TimeLeft 100 = if
+        TRUE TO FlashOrbs?
+    THEN
     ;
 
 : Game ( level -- )
@@ -446,7 +468,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
             1 +TO FrameCount
             FrameCount AnimateRate MOD 0= IF Animate THEN
             FrameCount ClockRate   MOD 0= IF CheckTime THEN
-            \ FlashOrbs? IF FlashOrbs THEN
+            FlashOrbs? IF FlashOrbs THEN
             DrawBoard
         AllOrbs? TimeLeft 4 <= OR UNTIL
         \ SayEnd
