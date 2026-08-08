@@ -362,14 +362,14 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
                     pad-south of  1 to (sk-dir) endof \ fire
                 endcase
             endof
-            ev-pad-added of 0 pad-open? drop endof
+            ev-pad-added of 0 pad-open drop endof
         endcase
     repeat
     (sk-dir) ;
 
 0 value (busy-ch)
 : BusyNoise ( -- )
-    snd-alloc to (busy-ch)
+    next-ch to (busy-ch)
     IsPlayer? if
         200 12 0 do
             dup 10 (busy-ch) tone-on
@@ -501,8 +501,8 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     ;
 
 : on-start
-    snd-open? drop
-    0 pad-open? drop
+    snd-open drop
+    0 pad-open drop
 
     \ Allocate a screenbuffer
     width-pixels height-pixels * 4 * allocate abort" Could not allocate screenbuffer"
