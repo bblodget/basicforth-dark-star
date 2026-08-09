@@ -550,8 +550,8 @@ CREATE LosePhrases
             \ Tick
             -8 +TO TimeLeft
             10 +TO Score
-            DUP (snd-duration) tone snd-wait 20 -
-            DUP 20 - (snd-duration) tone snd-wait
+            DUP (snd-duration) tone tone-ch ch-wait 20 -
+            DUP 20 - (snd-duration) tone tone-ch ch-wait
             DrawBoard \ update the screen
         LOOP
         DROP
