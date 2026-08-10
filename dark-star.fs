@@ -318,8 +318,8 @@ CREATE LosePhrases
     gray 0 18 >xy width-pixels 48 fill-rect
     black s" Time"       0  18 >xy text
     black Score n>score  0  19 >xy text
-    black s" Lives:"     25 19 >xy text
-    black Lives 1- n>str 31 19 >xy text
+    black s" Extra Lives:"     19 19 >xy text
+    black Lives 1- 0 max n>str 31 19 >xy text
     black s" Level:"     0  20 >xy text
     black Level 1+ n>str 6  20 >xy text
     DrawTimeBar
@@ -509,6 +509,25 @@ CREATE LosePhrases
     repeat
     (sk-dir) ;
 
+: Banner ( c-addr u -- )
+    \ set up the bottom of the display (score, # of lives, etc)
+    \ gray 0 7 >xy width-pixels 40 fill-rect
+    black -rot                  ( color c-addr u )
+    dup 32 swap - 2/ 22 >xy     ( color c-addr u x y )
+    text ;
+
+: Dismiss? ( n -- flag ) dup Fire? = swap Quit? = or ;
+
+0 value (msg-addr)
+0 value (msg-len)
+: ShowMessage ( c-addr u -- n ) \ n= the input that dismissed it
+    to (msg-len) to (msg-addr)
+    begin 
+        frame-begin (draw-board) (msg-addr) (msg-len) Banner frame-end
+        ScanKeyboard Dismiss?
+    until ;
+
+
 0 value (busy-ch)
 : BusyNoise ( -- )
     next-ch to (busy-ch)
@@ -533,7 +552,7 @@ CREATE LosePhrases
         Right? OF MoveRight ENDOF
         Down?  OF MoveDown  ENDOF
         Up?    OF MoveUp    ENDOF
-        Quit?  OF 1 to Lives 4 to TimeLeft ENDOF
+        Quit?  OF 4 to TimeLeft ENDOF
         Fire?  OF
             IsPlayer? invert TO IsPlayer?
             BusyNoise Completed
@@ -587,13 +606,15 @@ CREATE LosePhrases
 
 : GameOver ( --)
     \ called when all lives are lost
-    ." Game Over Sucker!" cr
+    s" Game Over Sucker!" ShowMessage 
     sdl-close
     ;
 
 : Wow! ( --)
     \ you'll never see this executed!
-    ." You completed the game!" cr ;
+    s" You completed the game!" ShowMessage 
+    sdl-close
+    ;
 
 
 : CheckTime ( --)
