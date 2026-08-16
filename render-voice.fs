@@ -1,5 +1,6 @@
 require voice.fs
 require wav.fs
+needs-cmd piper     Need to install piper to generate new voices
 
 0 value 01-voice
 0 value 02-voice
