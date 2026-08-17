@@ -279,8 +279,8 @@ CREATE LosePhrases
        WinPhrases
      ELSE 
        LosePhrases
-     THEN
-   THEN 4 RND CELLS + @ EXECUTE ;
+     THEN 4 RND CELLS + @ EXECUTE
+   THEN ;
 
 \ ********** end speech **********
 
