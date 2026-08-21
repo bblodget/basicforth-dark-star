@@ -2,7 +2,8 @@
 
 This is a really cool game
 
-    load dark-star.fs
+    require dark-star/dark-star.fs
+    on-start
     1 game
 
 ## game ( level -- )
