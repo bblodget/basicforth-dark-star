@@ -1,0 +1,42 @@
+# Identity and layout, for whatever installs this. Read as data, never
+# executed -- deciding whether to install a package must not run its code.
+# Key: value, one per line; # begins a comment.
+
+Package:     dark-star
+Version:     0.1
+Entry:       src/dark-star.fs
+Run:         1 game
+Uses:        -
+Author:      Brandon Blodget
+Homepage:    https://github.com/bblodget/dark-star
+Description: A really fun game.
+
+# Package     the name. The authority for it -- NOT the directory this was
+#             cloned into, which is whatever the user chose. It becomes the
+#             namespace prefix: docs install as greeting::<page>.
+#
+# Entry       the one .fs exposed in lib/. The intent is that anything else
+#             under src/ stays private to this repo, found beside the entry
+#             file, so two packages can both ship a util.fs.
+#             NOT IMPLEMENTED YET: `require` searches the current directory and
+#             BASICFORTH_PATH, and has no rule for "beside the file doing the
+#             requiring", so an installed multi-file package cannot find its own
+#             siblings. One file works; several do not. See the include-relative
+#             item in BasicForth's TODO.
+#
+# Run         the word that starts a program, or - for a library. This is the
+#             whole library/program distinction.
+#
+# Uses        what this package touches -- shell-out, ffi, file-write. A
+#             declaration for a reader, not a proof: nothing enforces it, and
+#             a clean one is weak evidence at best. `-` means nothing beyond
+#             plain Forth.
+#
+# Not here:   the dependency block. `require` and `needs-cmd` lines live at the
+#             top of the entry file because they are EXECUTABLE -- one source
+#             of truth that both loads the package and answers `deps`. Copied
+#             here they would drift.
+#
+# Not here:   the list of documentation. Everything under docs/Packages/ and
+#             docs/Tutorial/ is installed, prefixed with the package name.
+#             A list is one more thing to forget to update.
