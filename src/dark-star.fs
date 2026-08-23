@@ -695,6 +695,10 @@ CREATE LosePhrases
     0 to ScreenBuffer
     ;
 
+: dark-star
+    1 game
+    ;
+
 \ screen level data
 HERE TO 'LevelData
  17 C,  30 C, \ level 1

@@ -1,6 +1,6 @@
 #!/usr/bin/env basicforth
 require dark-star/dark-star.fs
 on-start
-1 game
+dark-star
 bye
 
