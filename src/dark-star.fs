@@ -676,16 +676,16 @@ CREATE LosePhrases
     Lives 0= IF GameOver ELSE Wow! THEN 
     ;
 
-: on-start
-    load-voice
-    snd-open drop
-    0 pad-open drop
-    pad? if Joystick else Keyboard then
 
-    \ Allocate a screenbuffer
-    width-pixels height-pixels * 4 * allocate abort" Could not allocate screenbuffer"
-    TO ScreenBuffer
-    ;
+: on-start
+    ScreenBuffer 0= if
+        load-voice  snd-open drop  0 pad-open drop
+        pad? if Joystick else Keyboard then
+        width-pixels height-pixels * 4 * allocate
+            abort" Could not allocate screenbuffer"  TO ScreenBuffer
+    then ;
+
+
 : on-stop 
     snd-close 
     pad-closeall
@@ -696,7 +696,7 @@ CREATE LosePhrases
     ;
 
 : dark-star
-    1 game
+    on-start 1 game
     ;
 
 \ screen level data

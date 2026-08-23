@@ -1,6 +1,5 @@
 #!/usr/bin/env basicforth
 require dark-star/dark-star.fs
-on-start
 dark-star
 bye
 
