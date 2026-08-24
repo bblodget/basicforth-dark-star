@@ -6,37 +6,7 @@ Package:     dark-star
 Version:     0.1
 Entry:       src/dark-star.fs
 Run:         dark-star
-Uses:        ffi, file-read, shell-out
+Requires:    sdl3.fs sound.fs font-vga-8x8.fs pad.fs wav.fs graphics.fs
 Author:      Brandon Blodget
 Homepage:    https://github.com/bblodget/basicforth-dark-star
 Description: A really fun game.
-
-# Package     the name. The authority for it -- NOT the directory this was
-#             cloned into, which is whatever the user chose. It becomes the
-#             namespace prefix: docs install as greeting::<page>.
-#
-# Entry       the one .fs exposed in lib/. The intent is that anything else
-#             under src/ stays private to this repo, found beside the entry
-#             file, so two packages can both ship a util.fs.
-#             `require` looks beside the file doing the requiring FIRST, so an
-#             installed multi-file package finds its own siblings from any
-#             working directory. Shipped 2026-08-20. It resolves against the
-#             path a file was REACHED BY, so a package must be linked into
-#             lib/ as a DIRECTORY, not as individual files.
-#
-# Run         the word that starts a program, or - for a library. This is the
-#             whole library/program distinction.
-#
-# Uses        what this package touches -- shell-out, ffi, file-write. A
-#             declaration for a reader, not a proof: nothing enforces it, and
-#             a clean one is weak evidence at best. `-` means nothing beyond
-#             plain Forth.
-#
-# Not here:   the dependency block. `require` and `needs-cmd` lines live at the
-#             top of the entry file because they are EXECUTABLE -- one source
-#             of truth that both loads the package and answers `deps`. Copied
-#             here they would drift.
-#
-# Not here:   the list of documentation. Everything under docs/Packages/ and
-#             docs/Tutorial/ is installed, prefixed with the package name.
-#             A list is one more thing to forget to update.
