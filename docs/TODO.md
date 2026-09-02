@@ -7,8 +7,9 @@ port never got, and a pass over presentation.
 Each item carries a **Done when** line, so "is it finished" has an observable
 answer rather than a judgement call.
 
-Reference: `darkstar-turboforth.fs` is Mark Wills' original, kept beside the
-port for exactly this purpose. Where the two disagree, the original is evidence
+Reference: `tmp/turboforth/darkstar-turboforth.fs` is the TurboForth original,
+kept beside the port for exactly this purpose. Where the two disagree, the
+original is evidence
 of intent — not automatically the right answer, since some of its constraints
 (blocks, 40-column TI text, no SDL events) do not apply here.
 
@@ -25,7 +26,7 @@ of intent — not automatically the right answer, since some of its constraints
   The `THEN` that closes `Speech? IF` is placed *before*
   `4 RND CELLS + @ EXECUTE`, so when `Speech?` is false neither phrase table is
   pushed and the `EXECUTE` runs on an empty stack. This is the original's bug
-  (`darkstar-turboforth.fs:468`) carried over verbatim.
+  (`tmp/turboforth/darkstar-turboforth.fs:468`) carried over verbatim.
 
   It is not a rare path: `+voice` sets `0 to Speech?` the moment any WAV fails
   to load, so a checkout without `voice/`, or one bad file, kills the game at
@@ -144,8 +145,9 @@ What is left is what they *do*.
       Done when: `esc` from the pause screen ends the game. Depends on the
       `ShowMessage` return-value item above.
 
-- [ ] **A single entry word.** Starting the game today is `on-start` then
-      `1 Game`, two words and a magic number. The original had one: `DarkStar`.
+- [x] **A single entry word — DONE 2026-09-02.** Starting the game had been
+      `on-start` then `1 Game`, two words and a magic number. The original had
+      one: `DarkStar`.
 
       **Word done 2026-08-29, README half outstanding.** `: dark-star on-start
       1 game ;` exists and was verified from a fresh `require`. `on-start` was
@@ -154,9 +156,8 @@ What is left is what they *do*.
       would otherwise allocate a second screen buffer. `bin/dark-star` and
       `package.info`'s `Run:` both name it.
 
-      What remains: the README does not mention `dark-star` at all, because it
-      documents `darkstar-turboforth.fs`, the reference file, rather than the
-      port. There is no "how to run it" section.
+      The README now names it, with install and run sections; the old README,
+      which described the reference file, moved to `tmp/turboforth/` with it.
       Done when: one word starts the game from a fresh `require`, and `README`
       says its name.
 
@@ -313,7 +314,8 @@ once.
 
 ## Parity sweep
 
-A pass over `darkstar-turboforth.fs` for anything the port dropped without
+A pass over `tmp/turboforth/darkstar-turboforth.fs` for anything the port
+dropped without
 deciding to. Words in the original with no counterpart here:
 
 | Original word    | Status                                                   |

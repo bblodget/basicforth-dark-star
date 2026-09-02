@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Convert TurboForth DATA/DCHAR character definitions into BasicForth row, art.
 
-    ./udg2row.py darkstar-turboforth.fs > art.fs
-    ./udg2row.py darkstar-turboforth.fs BrickUDG BallUDG1      # just these
+    ./udg2row.py ../tmp/turboforth/darkstar-turboforth.fs > art.fs
+    ./udg2row.py ../tmp/turboforth/darkstar-turboforth.fs BrickUDG BallUDG1      # just these
 
 A TI UDG group defines four 8x8 characters that DrawIt tiles as
 

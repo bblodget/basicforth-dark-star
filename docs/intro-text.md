@@ -2,10 +2,7 @@
 
 **Source: Mark Wills' page, <http://turboforth.net/fun/darkstar.html>**, which
 lists the intro as TurboForth blocks 2-6 in 64-column dumps below the game
-code. Saved as `tmp/turboforth/darkstar.html`; the blocks are extracted to
-`tmp/turboforth/intro-blocks.txt`. The text is not in
-`src/darkstar-turboforth.fs` because the page's copy-paste box holds only the
-game.
+code.
 
 Two facts about the text that the blocks establish:
 
@@ -16,8 +13,6 @@ Two facts about the text that the blocks establish:
   error.
 
 ## Lineage
-
-Confirmed against the files in `tmp/` (see `tmp/README.md` for URLs):
 
     "Joe W."                      HP-48 (first 20 levels) and TI-83 (last 5)
       -> Andrew Von Dollen          DStar v1.0, TI-86 calculator, 10 Oct 1997,
@@ -44,9 +39,6 @@ instructions by JAAT" refers to that screen. Of the graphics, his page says:
 look and feel of the graphics, adding a timer element and 3 lives."* The UDGs
 are his drawings of the Ace designs; `art.fs` credits him correctly.
 
-So the three things this port takes from him — the story, the art, and the
-code it was read from — are all his, not inherited. He is the person to ask.
-
 ## Licences
 
 None is stated anywhere in the chain except z88dk's, which is the Clarified
@@ -60,10 +52,6 @@ anyone hosting elsewhere must ask the copyright holders themselves.
 <https://www.jupiter-ace.co.uk/index_permissions.html>. `PD` there means free
 of charge.
 
-Group 2 is the archive's label for *"Unknown — … We have contacted the
-author(s) and have received no reply."* It describes the archive's knowledge
-of a title it hosts and is not something for our README to claim.
-
 What the archive listing shows: the 2010 Ace release has circulated freely,
 with the site's permission, for fifteen years, and its credit screen names the
 chain. Precedent, not a grant.
@@ -71,13 +59,7 @@ chain. Precedent, not a grant.
 ## Credits
 
 Porting is this game's whole history — five platforms, each crediting its
-predecessors. Credits in this port should list the chain, not just the link it
-came from.
-
----
-
-The original is 32 columns. Line breaks below are the original's, kept so the
-wrapping artefacts stay visible; the port should re-wrap for its own width.
+predecessors.
 
 ---
 
@@ -137,44 +119,11 @@ wrapping artefacts stay visible; the port should re-wrap for its own width.
     Sent via Mission Control,
     6/9/3641
 
-## 4. Robot Control
-
-                Robot Control
-
-    In keyboard mode, use:
-
-      E = Up
-      S = Left
-      D = Right
-      X = Down
-
-      Enter = Select robot
-
-    In joystick mode, use Fire to
-    select the robot.
-
-    Hurry hurry hurry!
-
-## 5. Select Control Method
-
-          Select Control Method
-    Press:
-
-      K for Keyboard Control
-
-      J for Joystick Control
-
 ---
 
-## Decisions this forces
+## Controls
 
-**The port corrects three things in the text**, and the original above is
-kept verbatim as the record of what it corrected: `they hyper` -> `the hyper`,
-`Your ships` -> `Your ship's`, and `communication` in full (the port re-wraps,
-so the TI's 32-column cut has no reason to survive).
-
-**Screen 4 is rewritten for this port's keys.** The TI's E/S/D/X diamond is
-not in `ScanKeyboard`; this is what page 4 shows:
+**Screen 4 is rewritten for this port's keys.**
 
                 Robot Control
 
@@ -192,9 +141,3 @@ not in `ScanKeyboard`; this is what page 4 shows:
     pad-north           release life
     pad-back            quit
 
-**Screen 5 is obsolete.** The original asked K or J because the TI could not
-tell. This port already decides for itself — `pad? if Joystick else Keyboard
-then` — and says which it chose out loud. A screen asking a question the
-program has already answered would be worse than none.
-
-That leaves **four** screens, not five: three of story, one of controls.
