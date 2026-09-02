@@ -1,4 +1,4 @@
-# Intro screens — the original text, and where it comes from
+# Dark Star — history
 
 **Source: Mark Wills' page, <http://turboforth.net/fun/darkstar.html>**, which
 lists the intro as TurboForth blocks 2-6 in 64-column dumps below the game
@@ -141,3 +141,20 @@ predecessors.
     pad-north           release life
     pad-back            quit
 
+## Sources
+
+- Mark Wills' TurboForth version, page and source:
+  <http://turboforth.net/fun/darkstar.html>; on video:
+  <https://www.youtube.com/watch?v=zTMkOcfeNWA>
+- The Jupiter Ace version: <https://www.jupiter-ace.co.uk/sw_dstar.html>,
+  and the archive's permissions page:
+  <https://www.jupiter-ace.co.uk/index_permissions.html>; on video, with the
+  credit screen: <https://www.youtube.com/watch?v=pQUt7r5OMC8>
+- The C it was compiled from, in z88dk:
+  <https://github.com/z88dk/z88dk/blob/master/examples/dstar.c>,
+  <https://github.com/z88dk/z88dk/blob/master/examples/dstar.h> (the level
+  table), <https://github.com/z88dk/z88dk/blob/master/examples/ace/dstar.c>
+- Andrew Von Dollen's original, with source, on ticalc.org:
+  <https://www.ticalc.org/archives/files/fileinfo/19/1989.html>
+- The fbForth port, on the AtariAge fbForth thread:
+  <https://forums.atariage.com/topic/210660-fbforth%E2%80%94ti-forth-with-file-based-block-io-post-1-updated-06052024/page/53/#comment-3534167>

@@ -232,7 +232,7 @@ What is left is what they *do*.
       **The text is no longer transcribed by eye.** `darkstar.dsk` — the
       fbForth port's disk image from AtariAge — holds fbForth's source in
       1024-byte plain-text blocks, so the screens came out verbatim. See
-      `docs/intro-text.md`, which also records the provenance chain: the
+      `docs/history.md`, which also records the provenance chain: the
       instructions are the Jupiter Ace Archive Team's, 2010, and that release
       is marked Public Domain.
 

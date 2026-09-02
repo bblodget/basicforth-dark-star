@@ -7,7 +7,7 @@ that are otherwise out of reach. Keyboard or gamepad; speech if the sound
 device opens.
 
 A port of Mark Wills' TurboForth version for the TI-99/4A. The lineage behind
-that, and where the text and art come from, is in `docs/intro-text.md`.
+that, and where the text and art come from, is in `docs/history.md`.
 
 ## Install
 
@@ -41,4 +41,4 @@ At the BasicForth prompt:
 ## Status
 
 Playable and feature-complete; the intro screens and a polish pass are in
-progress (`docs/TODO.md`). Not yet published — see `docs/intro-text.md`.
+progress (`docs/TODO.md`). Not yet published — see `docs/history.md`.
