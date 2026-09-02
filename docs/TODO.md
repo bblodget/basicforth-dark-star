@@ -35,6 +35,35 @@ of intent — not automatically the right answer, since some of its constraints
   Done when: `0 to Speech?` followed by `SayEnd` is a silent no-op, and a run
   with `voice/` renamed away plays through a level end without aborting.
 
+- [ ] **`draw-instruct-page` reports the wrong error for page 0.** Its `case`
+      default arm is `abort" Invalid instruction page"`, but the selector is
+      still on the stack there and `abort"` takes a *flag* — so it consumes the
+      page number as its condition. Pages 5+ abort correctly only by accident
+      (a non-zero page is a true flag); page 0 is false, nothing aborts, and
+      `endcase`'s drop then underflows. Measured:
+
+          0 pick-page   ->  stack underflow      \ not the message
+
+      `true abort" ..."` fixes it: the flag is explicit and the selector is
+      left for `endcase`. Verified — page 0 then reports the real message and
+      valid pages are unaffected.
+      Done when: an out-of-range page, including 0, reports the message.
+
+- [ ] **`draw-instructions` segfaults with no `ScreenBuffer`.** It points
+      `set-surface` at `ScreenBuffer`, which is `0 VALUE` until `on-start`
+      allocates it — so `require dark-star/dark-star.fs` followed by
+      `instructions` writes through a null pointer and dumps core (measured
+      2026-08-29, exit 139).
+
+      It does not bite the usual workflow because `basicforth dark-star.fs` at
+      a terminal fires `on-start` through the session hook. `require` does not,
+      and neither does a pipe — the same four-ways-in split that made the entry
+      word need an idempotent `on-start`.
+      Done when: `require` then `instructions`, in a bare pipe, either works or
+      says what is missing. Guarding `draw-instructions` with the same
+      `ScreenBuffer 0= if ... then` allocation makes it self-sufficient rather
+      than order-dependent.
+
 - [ ] **`Say` does not drop its sample when speech is off.**
 
       : Say ( sample -- )  Speech? if (say-ch) wav-play-on then ;
@@ -90,11 +119,11 @@ The buttons are already wired, in both `ScanKeyboard` event arms:
 
 What is left is what they *do*.
 
-- [ ] **Decide what Release costs.** Today `Release?` sets `4 to TimeLeft`,
-      which ends the level exactly as running out of time does: a lose phrase,
-      a wipe, and a life gone. That is a defensible price for getting unstuck,
-      but it is currently indistinguishable from failing — the player is told
-      "out of time" when they asked to be let out.
+- [x] **Decide what Release costs — a life, decided 2026-09-02.** `Release?`
+      sets `4 to TimeLeft`, ending the level as running out of time does: a
+      lose phrase, a wipe, a life gone. The instruction screen now says so
+      ("release life"). The lose phrase on release is still the out-of-time
+      one; a release-specific line would be a nicety, not a fix.
 
       Done when: releasing a life is either acknowledged differently from a
       timeout, or the decision to leave it identical is written down here.
@@ -118,6 +147,16 @@ What is left is what they *do*.
 - [ ] **A single entry word.** Starting the game today is `on-start` then
       `1 Game`, two words and a magic number. The original had one: `DarkStar`.
 
+      **Word done 2026-08-29, README half outstanding.** `: dark-star on-start
+      1 game ;` exists and was verified from a fresh `require`. `on-start` was
+      made idempotent so the entry word can initialise unconditionally — three
+      of the four ways in never fire the lifecycle hook, and the two that do
+      would otherwise allocate a second screen buffer. `bin/dark-star` and
+      `package.info`'s `Run:` both name it.
+
+      What remains: the README does not mention `dark-star` at all, because it
+      documents `darkstar-turboforth.fs`, the reference file, rather than the
+      port. There is no "how to run it" section.
       Done when: one word starts the game from a fresh `require`, and `README`
       says its name.
 
@@ -183,8 +222,25 @@ What is left is what they *do*.
       fifth screen (block 6) asking joystick or keyboard (`GetControlMode`).
       `DarkStar` chained all of it before `Game`.
 
-      We do not have the block file. The text is legible in a YouTube video of
-      the original — transcribe it from there.
+      **IN PROGRESS.** Page 1 renders and slides in, with a blinking prompt;
+      pages 2-4 are being written. `(frame-map)` builds a bricks-top-and-bottom
+      tile map reusing the board's own tile drawing, and the page is composed
+      off-screen with `set-surface` pointed at a buffer, then blitted — no
+      `grab`, so no reading back the write-only window texture.
+
+      **The text is no longer transcribed by eye.** `darkstar.dsk` — the
+      fbForth port's disk image from AtariAge — holds fbForth's source in
+      1024-byte plain-text blocks, so the screens came out verbatim. See
+      `docs/intro-text.md`, which also records the provenance chain: the
+      instructions are the Jupiter Ace Archive Team's, 2010, and that release
+      is marked Public Domain.
+
+      Still to do: pages 3 and 4 have no text yet (`'Page3`/`'Page4` are still
+      `0`, so they render as blank grey pages), and the real transition is a
+      single continuous scroll — the outgoing page leaves left while the next
+      arrives from the right, both on screen at once. A double-width buffer
+      blitted at a decreasing x does that in one call, since `blit`'s source
+      stride is the width passed to it.
 
       Two parts of that sequence should *not* be ported: `GetControlMode` asked
       because the TI could not tell what was plugged in, and `on-start` already
@@ -213,6 +269,45 @@ What is left is what they *do*.
 
       Done when: switching repeatedly during play never queues a second phrase,
       and the guard is on `Completed` rather than duplicated at its call site.
+
+---
+
+## Tidying
+
+Small things noticed in passing. None of them is wrong today; each is a place
+where two facts have to agree by hand, and one of them has already drifted
+once.
+
+- [ ] **`height-tiles 16 * 16 -` appears three times** — once in
+      `draw-instructions`, twice in `slide-instructions`. It is the height of
+      the text band, and the buffer and the blit disagreed about it once
+      already (144 vs 128), which would have silently clipped any page taller
+      than the blit. A constant fixes it in one place, and
+      `screen-height-tiles 4 - 16 *` even explains the 4: two brick rows top
+      and bottom.
+      Done when: one name, used everywhere.
+
+- [ ] **`(frame-map)` and `(frame-map-clear)` are the same loop.** They differ
+      only in the tile written, and they agree by hand — the clear shipped once
+      writing nothing at all, pushing 192 values onto the stack instead. A
+      single tile parameter does not express "brick on four rows, empty
+      elsewhere", so the shared part is a `( tile -- )` fill that `(frame-map)`
+      then overlays.
+      Done when: the store happens in one place, and `depth` is unchanged
+      across both.
+
+- [ ] **`instructions` closes a window it did not open.** `open-window` opens
+      it, `sdl-close` at the end tears it down. Harmless while the screens run
+      before `Game`, wrong the moment they are reachable from a pause key —
+      it would take the game's window with it. Whoever opens should close.
+      Done when: the intro can be shown mid-game without ending it.
+
+- [ ] **The slide redraws tiles it then covers.** `slide-instructions` draws
+      all twelve tile rows, then fills rows 2-9 with grey before blitting. The
+      middle 128 tiles are drawn and immediately painted over, every frame.
+      Costs nothing visible at 30 fps; it is just work with no effect.
+      Done when: only the brick rows are drawn, or the fill is dropped because
+      the blit covers everything.
 
 ---
 

@@ -768,24 +768,38 @@ CREATE LosePhrases
     set-surface 
     ;
 
+: draw-instruct-page ( page-num -- )
+    case
+        1 of 'Page1 Page1Len endof
+        2 of 'Page2 Page2Len endof
+        3 of 'Page3 Page3Len endof
+        4 of 'Page4 Page4Len endof
+        abort" Invalid instruction page"
+    endcase 
+    draw-instructions
+    ;
+
 : instructions {: | disp-arrow? n :}
     open-window
-    (frame-map)
-    'Page1 Page1Len draw-instructions
 
-    slide-instructions
+    5 1 do
+        (frame-map)
+        i draw-instruct-page
+        slide-instructions
 
-    begin
-        4 disp-arrow? display-instructions
-        \ 1 +to n  ( bug )
-        n 1 + to n
-        n 4 mod 0= if
-            disp-arrow? invert to disp-arrow?
-        then
-        ScanKeyboard Dismiss? 
-    until
+        begin
+            1 disp-arrow? display-instructions
+            \ 1 +to n  ( bug )
+            n 1 + to n
+            n 4 mod 0= if
+                disp-arrow? invert to disp-arrow?
+            then
+            ScanKeyboard Dismiss? 
+        until
 
-    (frame-map-clear)
+        (frame-map-clear)
+
+    loop
 
     sdl-close
     ;
@@ -956,9 +970,9 @@ HERE TO 'LevelData
 HERE TO 'page1
   \ s" 12345678901234567890123456789012"
     s"        Welcome to DarkStar!     " s, nl, nl,
-    s" Your ships hyperdrive has blown " s, nl,
+    s" Your ship's hyperdrive has blown" s, nl,
     s" out and the only way to restore " s, nl,
-    s" power is to collect they hyper  " s, nl,
+    s" power is to collect the hyper   " s, nl,
     s" drive power cells which have    " s, nl,
     s" been scattered randomly across  " s, nl,
     s" the 25 levels of your ship.     " s, nl, nl,
@@ -970,9 +984,65 @@ HERE TO 'page1
     s" two robots in order to collect  " s, nl,
     s" the cells. The first robot can  " s, nl,
     s" collect the cells. The second   " s,
-
 here 'Page1 - to Page1Len
 
+HERE TO 'page2
+  \ s" 12345678901234567890123456789012"
+    s" robot cannot collect any cells, " s, nl,
+    s" it can only move around the deck" s, nl,
+    s" and thus can only be used as a  " s, nl,
+    s" 'blocker' unit to make cells    " s, nl,
+    s" accessible to the first robot.  " s, nl, nl,
 
+    s" There's a further added problem!" s, nl,
+    s" Due to the high levels of radio-" s, nl,
+    s" activity good radio communication" s, nl,
+    s" to the robots is not possible,  " s, nl,
+    s" restricting the control you have" s, nl,
+    s" over the two robots. Movement in" s, nl,
+    s" the four directions is possible," s, nl,
+    s" but it is not possible to stop  " s, nl,
+    s" their movement! They will only  " s, nl,
+    s" stop when they hit an object!   " s,
+here 'Page2 - to Page2Len
+
+HERE TO 'page3
+  \ s" 12345678901234567890123456789012"
+    s" To complete your mission, you   " s, nl,
+    s" must collect all the power cells" s, nl,
+    s" from all 25 decks of the ship.  " s, nl, nl,
+
+    s" Oh yes, and the robots can only " s, nl,
+    s" survive for a limited amount of " s, nl,
+    s" time before succumbing to the   " s, nl,
+    s" effects of radiation, so be as  " s, nl,
+    s" fast as you can, you only have a" s, nl,
+    s" limited supply of robots!       " s, nl, nl,
+
+    s" Good luck!                      " s, nl, nl,
+
+    s" Sent via Mission Control,       " s, nl,
+    s" 6/9/3641                        " s,
+here 'Page3 - to Page3Len
+
+HERE TO 'page4
+  \ s" 12345678901234567890123456789012"
+    s"             Robot Control       " s, nl, nl,
+
+    s" Keyboard:                       " s, nl,
+    s" Arrow keys or W A S D to move   " s, nl,
+    s" Enter or Space      select robot" s, nl,
+    s" P                   pause       " s, nl,
+    s" R                   release life" s, nl,
+    s" Esc or Q            quit        " s, nl, nl,
+
+    s" Gamepad:                        " s, nl,
+    s" d-pad               to move     " s, nl,
+    s" pad-south           select robot" s, nl,
+    s" pad-start           pause       " s, nl,
+    s" pad-north           release life" s, nl,
+    s" pad-back            quit        " s, nl,
+here 'Page4 - to Page4Len
+    
 
 
