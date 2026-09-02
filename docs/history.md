@@ -4,14 +4,6 @@
 lists the intro as TurboForth blocks 2-6 in 64-column dumps below the game
 code.
 
-Two facts about the text that the blocks establish:
-
-- **`communication`** is complete — block 3, line 8, 33 characters. The TI's
-  32-column screen drops the final `n` when *displaying* it, so screenshots
-  show `communicatio`. The port should carry the whole word.
-- **`they hyper`** is in the source. The author's typo, not a transcription
-  error.
-
 ## Lineage
 
     "Joe W."                      HP-48 (first 20 levels) and TI-83 (last 5)
