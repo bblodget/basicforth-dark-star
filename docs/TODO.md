@@ -312,6 +312,19 @@ once.
 
 ---
 
+## Before going public
+
+- [ ] **A README that sells the game.** Today's README says what it is in two
+      sentences and how to run it. Before the repo goes public it wants a
+      screenshot of play, the rules in a paragraph (collect every cell, the
+      pieces slide until they hit something, the second robot is the blocker,
+      the clock and three lives), and the controls — the same table page 4 of
+      the intro shows, keyboard and gamepad.
+      Done when: someone who has never seen the game can tell from the README
+      what it looks like, how it plays, and which keys to press.
+
+---
+
 ## Parity sweep
 
 A pass over `tmp/turboforth/darkstar-turboforth.fs` for anything the port
