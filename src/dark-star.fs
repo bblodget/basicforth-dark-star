@@ -84,6 +84,7 @@ screen-height-tiles tile-px *  CONSTANT height-pixels
 \ The instruction text band: the screen minus two brick rows top and bottom
 2 tile-px *                    CONSTANT text-band-y   \ its top edge
 screen-height-tiles 4 - tile-px * CONSTANT text-band-h \ its height
+width-pixels 2*                CONSTANT page-buf-w   \ two pages side by side
 #0 CONSTANT tile-empty
 #1 CONSTANT tile-brick
 #2 CONSTANT tile-orb
@@ -649,9 +650,7 @@ CREATE LosePhrases
 : display-instructions {: xpos arrow? -- :}
     frame-begin
     screen-height-tiles (height-draw-tiles)
-    gray 0 text-band-y width-pixels text-band-h fill-rect
-    ScreenBuffer xpos text-band-y
-        width-pixels text-band-h blit
+    PageBuffer xpos text-band-y page-buf-w text-band-h blit
     arrow? if
         black s" >" width-pixels font-w -  text-band-y text-band-h + font-h -  text
     then
@@ -659,11 +658,11 @@ CREATE LosePhrases
     ;
 
 
-: slide-instructions ( -- )
-    width-pixels 0 do
-        width-pixels i - false display-instructions
+: scroll-pages ( -- )   \ left half slides out, right half slides in
+    width-pixels 1+ 0 do
+        i negate false display-instructions
     4 +LOOP
-    ; 
+    ;
 
 : FlashOrbs ( --) 
     \ select a random colour for the Orbs
@@ -746,9 +745,11 @@ CREATE LosePhrases
         pad? if Joystick else Keyboard then
         width-pixels height-pixels * 4 * allocate
             abort" Could not allocate screenbuffer"  TO ScreenBuffer
+        page-buf-w text-band-h * 4 * allocate
+            abort" Could not allocate page buffer"  TO PageBuffer
     then 
     PageBuffer 0= if
-        width-pixels 2* text-band-h * 4 * allocate
+        page-buf-w text-band-h * 4 * allocate
             abort" Could not allocate pagebuffer"  TO PageBuffer
     then 
 ;
@@ -763,45 +764,41 @@ CREATE LosePhrases
     0 to ScreenBuffer
     PageBuffer free drop
     0 to PageBuffer
+    PageBuffer free drop
+    0 to PageBuffer
     ;
 
-: draw-instructions {: addr len :}
-    \ save in set-surface order
-    gr-base @ gr-width @ gr-height @ gr-stride @ 
+: (page-surface) ( -- base w h stride )   \ save the surface, point at PageBuffer
+    PageBuffer 0= abort" instructions: on-start has not run"
+    gr-base @ gr-width @ gr-height @ gr-stride @
+    PageBuffer page-buf-w text-band-h page-buf-w 4 * set-surface ;
+: clear-pages ( -- )
+    (page-surface)  gray clear  set-surface ;
+: draw-page {: addr len x :} \ a page into the buffer, its left edge at x
+    (page-surface) black addr len x 0 text set-surface ;
 
-    \ Draw into ScreenBuffer a page of instructions.
-    ScreenBuffer width-pixels text-band-h
-        width-pixels 4 * set-surface
-    gray clear 
-    black addr len 0 0 text
-
-    \ restore the surface
-    set-surface 
-    ;
-
-: draw-instruct-page ( page-num -- )
+: page-text ( page-num -- addr len )
     case
         1 of 'Page1 Page1Len endof
         2 of 'Page2 Page2Len endof
         3 of 'Page3 Page3Len endof
         4 of 'Page4 Page4Len endof
-        abort" Invalid instruction page"
-    endcase 
-    draw-instructions
-    ;
+        true abort" Invalid instruction page"
+    endcase ;
 
 : instructions {: | disp-arrow? n :}
     open-window
 
     5 1 do
         (frame-map)
-        i draw-instruct-page
-        slide-instructions
+        clear-pages
+        i 1 > if  i 1- page-text 0 draw-page  then
+        i page-text width-pixels draw-page
+        scroll-pages
 
         begin
-            1 disp-arrow? display-instructions
-            1 +to n  ( bug )
-            \ n 1 + to n
+            width-pixels negate disp-arrow? display-instructions
+            n 1 + to n              \ not +to: it stores, not adds, on a local
             n 4 mod 0= if
                 disp-arrow? invert to disp-arrow?
             then
@@ -1003,7 +1000,7 @@ HERE TO 'page2
 
     s" There's a further added problem!" s, nl,
     s" Due to the high levels of radio-" s, nl,
-    s" activity good radio communication" s, nl,
+    s" activity good radio communicatio" s, nl,
     s" to the robots is not possible,  " s, nl,
     s" restricting the control you have" s, nl,
     s" over the two robots. Movement in" s, nl,

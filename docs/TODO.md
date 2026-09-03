@@ -36,7 +36,8 @@ of intent — not automatically the right answer, since some of its constraints
   Done when: `0 to Speech?` followed by `SayEnd` is a silent no-op, and a run
   with `voice/` renamed away plays through a level end without aborting.
 
-- [ ] **`draw-instruct-page` reports the wrong error for page 0.** Its `case`
+- [x] **`draw-instruct-page` reports the wrong error for page 0 — DONE
+      2026-09-03**, now `page-text` with `true abort"`. Its `case`
       default arm is `abort" Invalid instruction page"`, but the selector is
       still on the stack there and `abort"` takes a *flag* — so it consumes the
       page number as its condition. Pages 5+ abort correctly only by accident
@@ -50,7 +51,8 @@ of intent — not automatically the right answer, since some of its constraints
       valid pages are unaffected.
       Done when: an out-of-range page, including 0, reports the message.
 
-- [ ] **`draw-instructions` segfaults with no `ScreenBuffer`.** It points
+- [x] **`draw-instructions` segfaults with no `ScreenBuffer` — DONE
+      2026-09-03**: `(page-surface)` aborts with a message instead. It points
       `set-surface` at `ScreenBuffer`, which is `0 VALUE` until `on-start`
       allocates it — so `require dark-star/dark-star.fs` followed by
       `instructions` writes through a null pointer and dumps core (measured
@@ -217,7 +219,8 @@ What is left is what they *do*.
 
 ## Content
 
-- [ ] **The story and instruction screens.** The original opened with four
+- [x] **The story and instruction screens — DONE 2026-09-03**, four pages, each
+      scrolling in as the last scrolls out. The original opened with four
       screens of text read from disk blocks 2–5, each sliding in from the left
       (`SlideScreen`) and dismissed by a keypress (`AnyKey`), followed by a
       fifth screen (block 6) asking joystick or keyboard (`GetControlMode`).
@@ -279,7 +282,8 @@ Small things noticed in passing. None of them is wrong today; each is a place
 where two facts have to agree by hand, and one of them has already drifted
 once.
 
-- [ ] **`height-tiles 16 * 16 -` appears three times** — once in
+- [x] **`height-tiles 16 * 16 -` appears three times — DONE 2026-09-03**,
+      `text-band-h` and `text-band-y` from `tile-px`. — once in
       `draw-instructions`, twice in `slide-instructions`. It is the height of
       the text band, and the buffer and the blit disagreed about it once
       already (144 vs 128), which would have silently clipped any page taller
