@@ -35,7 +35,8 @@ my-dir 2constant ds-home        \ Save directory that dark-star source is in
 0 VALUE FlashOrbs?              \ when true the orbs will flash
 0 VALUE AnimateRate             \ Animate player every X frames
 0 VALUE ClockRate               \ CheckTime every X frames
-0 VALUE ScreenBuffer            \ ScreenBuffer for Wipe/scroll
+0 VALUE ScreenBuffer            \ ScreenBuffer for Wipe
+0 VALUE PageBuffer              \ ScreenBuffer for Instruction scroll
 
 1 CONSTANT Fire?                \ comparison check for fire button
 2 CONSTANT Left?                \ comparison check for left
@@ -74,11 +75,15 @@ ti-red CONSTANT time-bar-color-bg
 white CONSTANT ball-color-bg
 
 \ Constants for the game screen layout
+16 CONSTANT tile-px       \ a tile is 16x16 pixels
 16 CONSTANT width-tiles  \ Tiles
 9  CONSTANT height-tiles \ Tiles ( not counting InfoPanel area)
 12  CONSTANT screen-height-tiles \ Tiles (including InfoPanel area)
-256 CONSTANT width-pixels
-192 CONSTANT height-pixels
+width-tiles tile-px *          CONSTANT width-pixels
+screen-height-tiles tile-px *  CONSTANT height-pixels
+\ The instruction text band: the screen minus two brick rows top and bottom
+2 tile-px *                    CONSTANT text-band-y   \ its top edge
+screen-height-tiles 4 - tile-px * CONSTANT text-band-h \ its height
 #0 CONSTANT tile-empty
 #1 CONSTANT tile-brick
 #2 CONSTANT tile-orb
@@ -143,13 +148,13 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     to Row to Column ;
 
 : Pos2Pixel ( -- x y ) \ converts Column & Row to pixel coordinates
-    Column 16 * Row 16 * ;
+    Column tile-px * Row tile-px * ;
 
 : cell-fill ( color -- ) \ Cells background color fill
-    Pos2Pixel 16 16 fill-rect ;
+    Pos2Pixel tile-px tile-px fill-rect ;
 
 : cell-stamp ( color src -- ) \ Cell fg and stamp
-    Pos2Pixel 16 16 stamp ;
+    Pos2Pixel tile-px tile-px stamp ;
 
 : ball-frame ( -- addr ) \ returns the address of the current ball frame
     BallFrame# %11 and cells BallFrames + @ ;
@@ -401,8 +406,8 @@ CREATE LosePhrases
     \ 11 - unused
     38 * 'LevelData +                   \ address of level data in memory
     C@++ C@++ -ROT                      \ addr robotaddr balladdr
-    16 /MOD  TO RobotRow  TO RobotCol
-    16 /MOD  TO BallRow   TO BallCol
+    width-tiles /MOD  TO RobotRow  TO RobotCol
+    width-tiles /MOD  TO BallRow   TO BallCol
     0 TO Row 0 TO OrbCount
     9 0 DO                              \ 9 rows
         0 TO Column
@@ -644,11 +649,11 @@ CREATE LosePhrases
 : display-instructions {: xpos arrow? -- :}
     frame-begin
     screen-height-tiles (height-draw-tiles)
-    gray 0 32 width-pixels height-tiles 16 * 16 - fill-rect
-    ScreenBuffer xpos 32
-        width-pixels height-tiles 16 * 16 - blit
+    gray 0 text-band-y width-pixels text-band-h fill-rect
+    ScreenBuffer xpos text-band-y
+        width-pixels text-band-h blit
     arrow? if
-        black s" >" width-pixels 8 - height-tiles 16 * 8 + text
+        black s" >" width-pixels font-w -  text-band-y text-band-h + font-h -  text
     then
     frame-end
     ;
@@ -699,7 +704,7 @@ CREATE LosePhrases
 : open-window ( -- )
     4 to sdl-scale
     s" Dark Star" sdl-title
-    256 192 sdl-open
+    width-pixels height-pixels sdl-open
     30 to sdl-fps ;
 
 : Game ( level -- )
@@ -742,6 +747,10 @@ CREATE LosePhrases
         width-pixels height-pixels * 4 * allocate
             abort" Could not allocate screenbuffer"  TO ScreenBuffer
     then 
+    PageBuffer 0= if
+        width-pixels 2* text-band-h * 4 * allocate
+            abort" Could not allocate pagebuffer"  TO PageBuffer
+    then 
 ;
 
 
@@ -752,6 +761,8 @@ CREATE LosePhrases
     free-voice
     ScreenBuffer free drop
     0 to ScreenBuffer
+    PageBuffer free drop
+    0 to PageBuffer
     ;
 
 : draw-instructions {: addr len :}
@@ -759,7 +770,7 @@ CREATE LosePhrases
     gr-base @ gr-width @ gr-height @ gr-stride @ 
 
     \ Draw into ScreenBuffer a page of instructions.
-    ScreenBuffer width-pixels height-tiles 16 * 16 -
+    ScreenBuffer width-pixels text-band-h
         width-pixels 4 * set-surface
     gray clear 
     black addr len 0 0 text
@@ -789,8 +800,8 @@ CREATE LosePhrases
 
         begin
             1 disp-arrow? display-instructions
-            \ 1 +to n  ( bug )
-            n 1 + to n
+            1 +to n  ( bug )
+            \ n 1 + to n
             n 4 mod 0= if
                 disp-arrow? invert to disp-arrow?
             then
