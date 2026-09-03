@@ -112,6 +112,7 @@ width-pixels font-w /          CONSTANT page-cols    \ text columns across one p
 0 VALUE 14-voice
 0 VALUE 15-voice
 0 VALUE 16-voice
+0 VALUE 17-voice
 
 
 \ Create Level Tile Map
@@ -221,6 +222,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 
     s" voice/15-mission-win.wav"  ds-file +voice to 15-voice
     s" voice/16-mission-lost.wav" ds-file +voice to 16-voice
+    s" voice/17-mission-intro.wav" ds-file +voice to 17-voice
     ;
 
 : free-voice
@@ -240,6 +242,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 	14-voice wav-free    0 to 14-voice
 	15-voice wav-free    0 to 15-voice
 	16-voice wav-free    0 to 16-voice
+	17-voice wav-free    0 to 17-voice
     ;
 
 \ speech synthesizer words
@@ -287,6 +290,9 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 
 : Keyboard ( --) \ says "keyboard is on"
    Speech? IF 14-voice say THEN ;
+
+: SayControls ( -- ) \ which of the two is driving
+   pad? if Joystick else Keyboard then ;
 
 \ create vector table for level completion phrases
 \ at the end of each level, 1 of the 4 phrase routines will be executed
@@ -708,7 +714,6 @@ CREATE LosePhrases
 : on-start
     ScreenBuffer 0= if
         load-voice  snd-open drop  0 pad-open drop
-        pad? if Joystick else Keyboard then
         width-pixels height-pixels * 4 * allocate
             abort" Could not allocate screenbuffer"  TO ScreenBuffer
         page-buf-w text-band-h * 4 * allocate
@@ -748,7 +753,9 @@ CREATE LosePhrases
         true abort" Invalid instruction page"
     endcase ;
 
-: hold-page ( -- quit? ) {: | arrow? n quit? :} \ the scrolled-in page, until Fire or Quit
+: hold-page ( -- quit-game? ) {: | arrow? n quit-game? :} \ the scrolled-in page, until Fire or Quit
+    \ not `quit?` for the local: names are case-insensitive, and it would
+    \ shadow the constant Quit? that the comparison needs
     begin
         width-pixels negate arrow? display-instructions
         n 1 + to n              \ not +to: it stores, not adds, on a local
@@ -756,10 +763,11 @@ CREATE LosePhrases
             arrow? invert to arrow?
         then
         ScanKeyboard
-        dup Quit? = to quit?
+        dup Quit? = to quit-game?
         Dismiss?
     until
-    quit? ;
+    (say-ch) ch-stop        \ dismissing a page cuts off whatever it was saying
+    quit-game? ;
 
 : instructions ( -- quit-game? ) {: | quit-game? :}
     5 1 do
@@ -767,6 +775,8 @@ CREATE LosePhrases
         clear-pages
         i 1 > if  i 1- page-text 0 draw-page  then
         i page-text width-pixels draw-page
+        i 1 = if 17-voice Say then      \ Mission Control, as the story arrives
+        i 4 = if SayControls then       \ the computer, as the key table arrives
         scroll-pages
         hold-page to quit-game?
         (frame-map-clear)
@@ -787,7 +797,6 @@ CREATE LosePhrases
     sample Say
     scroll-pages
     hold-page drop
-    (say-ch) ch-stop
     (frame-map-clear)
     sdl-close ;
 
@@ -803,6 +812,8 @@ CREATE LosePhrases
     dup 0= if 
         instructions if drop sdl-close exit then
         1+
+    else
+        SayControls
     then
     1- TO Level    
     3 TO Lives

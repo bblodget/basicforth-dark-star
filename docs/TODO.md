@@ -226,8 +226,9 @@ What is left is what they *do*.
       incoming pages scroll together in one call — `blit`'s source stride is
       the width passed to it.
 
-      Not ported, deliberately: the joystick-or-keyboard question (`on-start`
-      answers it by probing, `pad? if Joystick else Keyboard then`), and the
+      Not ported, deliberately: the joystick-or-keyboard question (the game
+      probes instead, and `SayControls` announces the answer as the key table
+      arrives, or at the start of a level when the intro is skipped), and the
       TI's hardware `SCROLL` slide (the buffer blit replaces it).
 
 - [ ] **Calm the voice down.** Switching between ball and robot calls

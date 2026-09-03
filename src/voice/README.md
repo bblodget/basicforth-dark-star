@@ -1,8 +1,8 @@
 # Rendered speech
 
-The 16 WAVs here are Dark Star's entire vocabulary, rendered ahead of time and
+The 17 WAVs here are Dark Star's entire vocabulary, rendered ahead of time and
 played at run time by `dark-star.fs`. Two voices speak: the ship's computer
-(01–14) and Mission Control (15–16), whose two dispatches end the game. They
+(01–14) and Mission Control (15–17), whose dispatches open and end the game. They
 are committed rather than built, for two reasons: piper is non-deterministic,
 so re-rendering the same text gives different audio, and a copy of the game
 should not need a text-to-speech engine installed in order to speak.
@@ -45,7 +45,7 @@ that voice's card first.
 
 ## Mission Control, and where its terms are
 
-15–16, rendered 2026-09-03 with **Kokoro-82M** v1.0 (`kokoro` 0.9.4), voice
+15–17, rendered 2026-09-03 with **Kokoro-82M** v1.0 (`kokoro` 0.9.4), voice
 **`am_adam`**, speed 0.95.
 
 - **engine and weights** — Kokoro-82M, Apache-2.0.
