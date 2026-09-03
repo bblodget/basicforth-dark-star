@@ -820,10 +820,6 @@ CREATE LosePhrases
     1 game
     ;
 
-\ Utility to write string to here
-: s, ( c-addr u -- )  here over allot swap cmove ;
-: nl, 10 c, ;
-
 \ screen level data
 HERE TO 'LevelData
  17 C,  30 C, \ level 1
