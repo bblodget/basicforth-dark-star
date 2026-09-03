@@ -706,37 +706,6 @@ CREATE LosePhrases
     width-pixels height-pixels sdl-open
     30 to sdl-fps ;
 
-: Game ( level -- )
-    \ main game playing logic engine
-    \ Set the level. Displays starting at level 1
-    \ But indexed from 0.  So subtract 1 to get index.
-    1- TO Level    
-    3 TO Lives
-    0 TO Score
-    open-window
-    sdl-fps 2/ 1 max to ClockRate
-    sdl-fps 5 / 1 max to AnimateRate
-    BEGIN
-        Lives 0> Level 25 < AND WHILE
-        \ game on...
-        Reset
-        Level DecodeLevel GoGoGo
-        DrawBoard \ draw screen
-        BEGIN
-            MovePlayer \ scan keyboard/joystick and update player
-            1 +TO FrameCount
-            FrameCount AnimateRate MOD 0= IF Animate THEN
-            FrameCount ClockRate   MOD 0= IF CheckTime THEN
-            FlashOrbs? IF FlashOrbs THEN
-            DrawBoard
-        AllOrbs? TimeLeft 4 <= OR UNTIL
-        SayEnd
-        TimeLeft 4 <= IF 
-            -1 +TO Lives Wipe
-        ELSE Bonus Wipe 1 +TO Level THEN
-    REPEAT
-    Lives 0= IF GameOver ELSE Wow! THEN 
-    ;
 
 
 : on-start
@@ -786,8 +755,7 @@ CREATE LosePhrases
         true abort" Invalid instruction page"
     endcase ;
 
-: instructions {: | disp-arrow? n :}
-    open-window
+: instructions ( -- quit-game? ) {: | disp-arrow? n quit-game? :}
 
     5 1 do
         (frame-map)
@@ -802,19 +770,53 @@ CREATE LosePhrases
             n 4 mod 0= if
                 disp-arrow? invert to disp-arrow?
             then
-            ScanKeyboard Dismiss? 
+            ScanKeyboard 
+            dup Quit? = to quit-game?
+            Dismiss? 
         until
-
         (frame-map-clear)
-
+        quit-game? if leave then
     loop
+    quit-game?
+    ;
 
-    sdl-close
+: Game ( level -- ) \ 0: instructions, then level 1
+    \ main game playing logic engine
+    open-window
+    dup 0= if 
+        instructions if drop sdl-close exit then
+        1+
+    then
+    1- TO Level    
+    3 TO Lives
+    0 TO Score
+    sdl-fps 2/ 1 max to ClockRate
+    sdl-fps 5 / 1 max to AnimateRate
+    BEGIN
+        Lives 0> Level 25 < AND WHILE
+        \ game on...
+        Reset
+        Level DecodeLevel GoGoGo
+        DrawBoard \ draw screen
+        BEGIN
+            MovePlayer \ scan keyboard/joystick and update player
+            1 +TO FrameCount
+            FrameCount AnimateRate MOD 0= IF Animate THEN
+            FrameCount ClockRate   MOD 0= IF CheckTime THEN
+            FlashOrbs? IF FlashOrbs THEN
+            DrawBoard
+        AllOrbs? TimeLeft 4 <= OR UNTIL
+        SayEnd
+        TimeLeft 4 <= IF 
+            -1 +TO Lives Wipe
+        ELSE Bonus Wipe 1 +TO Level THEN
+    REPEAT
+    Lives 0= IF GameOver ELSE Wow! THEN 
     ;
 
 : dark-star
     on-start 
-    1 game
+    0 game
     ;
 
 \ screen level data

@@ -40,5 +40,5 @@ At the BasicForth prompt:
 
 ## Status
 
-Playable and feature-complete; the intro screens and a polish pass are in
-progress (`docs/TODO.md`). Not yet published — see `docs/history.md`.
+Playable and feature-complete, with the original's intro screens; a polish
+pass is in progress (`docs/TODO.md`). Not yet published — see `docs/history.md`.

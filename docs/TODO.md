@@ -1,8 +1,8 @@
 # Dark Star — TODO
 
 Finishing work on the BasicForth port. The game is feature-complete and
-playable; what is left is one real bug, the front end the original had and this
-port never got, and a pass over presentation.
+playable, with the original's intro screens; what is left is one real bug and a
+pass over presentation.
 
 Each item carries a **Done when** line, so "is it finished" has an observable
 answer rather than a judgement call.
@@ -219,43 +219,24 @@ What is left is what they *do*.
 
 ## Content
 
-- [x] **The story and instruction screens — DONE 2026-09-03**, four pages, each
-      scrolling in as the last scrolls out. The original opened with four
-      screens of text read from disk blocks 2–5, each sliding in from the left
-      (`SlideScreen`) and dismissed by a keypress (`AnyKey`), followed by a
-      fifth screen (block 6) asking joystick or keyboard (`GetControlMode`).
-      `DarkStar` chained all of it before `Game`.
+- [x] **The story and instruction screens — DONE 2026-09-03.** Four pages,
+      each scrolling in as the last scrolls out, shown before level 1 by
+      `0 game` (`dark-star` runs that); `n game` for n > 0 skips them. Fire
+      pages forward; Quit on any page leaves the game, as it does in play. The
+      original opened with four screens read from disk blocks 2–5, each sliding
+      in from the left and dismissed by a keypress, then a fifth asking
+      joystick or keyboard. The text comes verbatim from the fbForth port's
+      disk image, not transcription; `docs/history.md` records the source and
+      the provenance chain.
 
-      **IN PROGRESS.** Page 1 renders and slides in, with a blinking prompt;
-      pages 2-4 are being written. `(frame-map)` builds a bricks-top-and-bottom
-      tile map reusing the board's own tile drawing, and the page is composed
-      off-screen with `set-surface` pointed at a buffer, then blitted — no
-      `grab`, so no reading back the write-only window texture.
+      Each page is composed off-screen with `set-surface` pointed at a
+      double-width buffer and blitted at a decreasing x, so the outgoing and
+      incoming pages scroll together in one call — `blit`'s source stride is
+      the width passed to it.
 
-      **The text is no longer transcribed by eye.** `darkstar.dsk` — the
-      fbForth port's disk image from AtariAge — holds fbForth's source in
-      1024-byte plain-text blocks, so the screens came out verbatim. See
-      `docs/history.md`, which also records the provenance chain: the
-      instructions are the Jupiter Ace Archive Team's, 2010, and that release
-      is marked Public Domain.
-
-      Still to do: pages 3 and 4 have no text yet (`'Page3`/`'Page4` are still
-      `0`, so they render as blank grey pages), and the real transition is a
-      single continuous scroll — the outgoing page leaves left while the next
-      arrives from the right, both on screen at once. A double-width buffer
-      blitted at a decreasing x does that in one call, since `blit`'s source
-      stride is the width passed to it.
-
-      Two parts of that sequence should *not* be ported: `GetControlMode` asked
-      because the TI could not tell what was plugged in, and `on-start` already
-      answers it by probing (`pad? if Joystick else Keyboard then`). And
-      `SlideScreen`'s left-slide was built out of the TI's hardware `SCROLL`;
-      here it would be `grab`/`blit`, which `Wipe` already does — reuse that
-      rather than re-deriving it.
-
-      Done when: the story screens play before the game, dismissible, and the
-      transcribed text is committed as a file rather than buried in a
-      definition.
+      Not ported, deliberately: the joystick-or-keyboard question (`on-start`
+      answers it by probing, `pad? if Joystick else Keyboard then`), and the
+      TI's hardware `SCROLL` slide (the buffer blit replaces it).
 
 - [ ] **Calm the voice down.** Switching between ball and robot calls
       `Completed`, which speaks every time — flip back and forth quickly and
@@ -292,18 +273,16 @@ once.
       and bottom.
       Done when: one name, used everywhere.
 
-- [ ] **`instructions` closes a window it did not open.** `open-window` opens
-      it, `sdl-close` at the end tears it down. Harmless while the screens run
-      before `Game`, wrong the moment they are reachable from a pause key —
-      it would take the game's window with it. Whoever opens should close.
-      Done when: the intro can be shown mid-game without ending it.
+- [x] **`instructions` closes a window it did not open — DONE 2026-09-03.**
+      `instructions` no longer opens or closes anything; `Game` owns the window
+      and shows the pages inside it when asked for level 0. Whoever opens,
+      closes.
 
-- [ ] **The slide redraws tiles it then covers.** `slide-instructions` draws
-      all twelve tile rows, then fills rows 2-9 with grey before blitting. The
-      middle 128 tiles are drawn and immediately painted over, every frame.
-      Costs nothing visible at 30 fps; it is just work with no effect.
-      Done when: only the brick rows are drawn, or the fill is dropped because
-      the blit covers everything.
+- [ ] **The intro draws tiles it then covers.** `display-instructions` draws
+      all twelve tile rows, then blits the page band over rows 2-9. The middle
+      128 tiles are drawn and immediately painted over, every frame. Costs
+      nothing visible at 30 fps; it is just work with no effect.
+      Done when: only the brick rows are drawn.
 
 ---
 
