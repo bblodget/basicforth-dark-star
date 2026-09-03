@@ -133,7 +133,7 @@ What is left is what they *do*.
 
 - [ ] **Decide what Quit does.** Today `Quit?` sets `1 to Lives 4 to TimeLeft`,
       so quitting plays a lose phrase, wipes, drops to zero lives and shows the
-      Game Over message. It works, and it does leave the player at a normal
+      Game Over dispatch. It works, and it does leave the player at a normal
       ending rather than dumping them at the prompt — but it takes several
       seconds to honour a request to stop.
 
@@ -197,23 +197,15 @@ What is left is what they *do*.
       Done when: a first-time player can find pause, release and quit without
       being told.
 
-- [ ] **Make the Game Over message its own screen.** It is currently
-      `s" Game Over Sucker!" ShowMessage` over the final board, then
-      `sdl-close`. The text is the original's and worth keeping.
+- [x] **Make the Game Over message its own screen — DONE 2026-09-03.** A
+      dispatch from Mission Control scrolls in over the bricks after the wipe,
+      spoken in a second voice, with the final score and decks cleared filled
+      in. The original's "Game Over Sucker!" is its title.
 
-      Done when: it reads as an ending rather than a caption.
-
-- [ ] **Build the win state.** `Wow!` is reachable — `Game` exits its loop when
-      `Level` reaches 25 with lives remaining, so the original's comment
-      ("you'll never see this executed!") is a joke, not a fact. It is one line
-      of text today.
-
-      Finishing 25 levels deserves more than a caption: the score, the lives
-      left, and something that plays. Worth checking whether the voice corpus
-      already has a line for it — `01-you-win.wav` exists and is currently only
-      one of four level-end phrases.
-
-      Done when: completing level 25 shows an ending built for the occasion.
+- [x] **Build the win state — DONE 2026-09-03.** Same screen, the win
+      dispatch: "You completed the game!", score, spare robots, and Mission
+      Control's voice. Both endings are `ending`, fed a page, a number and a
+      sample.
 
 ---
 

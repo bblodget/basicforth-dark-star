@@ -113,6 +113,16 @@ predecessors.
 
 ---
 
+## Endings
+
+The two ending screens are this port's own, written in 2026 as further
+dispatches from Mission Control. The TurboForth source printed "Game Over
+Sucker!" or "You completed the game!" and stopped; those two lines are kept as
+the titles. Mission Control speaks them in a second
+voice; `src/voice/README.md` records how both voices were made.
+
+---
+
 ## Controls
 
 **Screen 4 is rewritten for this port's keys.**

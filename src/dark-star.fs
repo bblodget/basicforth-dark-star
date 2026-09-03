@@ -12,6 +12,8 @@ my-dir 2constant ds-home        \ Save directory that dark-star source is in
 0 VALUE 'Page2    0 VALUE Page2Len
 0 VALUE 'Page3    0 VALUE Page3Len
 0 VALUE 'Page4    0 VALUE Page4Len
+0 VALUE 'PageWin  0 VALUE PageWinLen   \ the endings, from Mission Control
+0 VALUE 'PageLost 0 VALUE PageLostLen
 
 0 VALUE 'LevelData              \ address of level data
 0 VALUE Level                   \ the current level
@@ -85,6 +87,7 @@ screen-height-tiles tile-px *  CONSTANT height-pixels
 2 tile-px *                    CONSTANT text-band-y   \ its top edge
 screen-height-tiles 4 - tile-px * CONSTANT text-band-h \ its height
 width-pixels 2*                CONSTANT page-buf-w   \ two pages side by side
+width-pixels font-w /          CONSTANT page-cols    \ text columns across one page
 #0 CONSTANT tile-empty
 #1 CONSTANT tile-brick
 #2 CONSTANT tile-orb
@@ -107,6 +110,8 @@ width-pixels 2*                CONSTANT page-buf-w   \ two pages side by side
 0 VALUE 12-voice
 0 VALUE 13-voice
 0 VALUE 14-voice
+0 VALUE 15-voice
+0 VALUE 16-voice
 
 
 \ Create Level Tile Map
@@ -213,6 +218,9 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     s" voice/12-hurry.wav"    ds-file +voice to 12-voice
     s" voice/13-joystick.wav" ds-file +voice to 13-voice
     s" voice/14-keyboard.wav" ds-file +voice to 14-voice
+
+    s" voice/15-mission-win.wav"  ds-file +voice to 15-voice
+    s" voice/16-mission-lost.wav" ds-file +voice to 16-voice
     ;
 
 : free-voice
@@ -230,6 +238,8 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 	12-voice wav-free    0 to 12-voice
 	13-voice wav-free    0 to 13-voice
 	14-voice wav-free    0 to 14-voice
+	15-voice wav-free    0 to 15-voice
+	16-voice wav-free    0 to 16-voice
     ;
 
 \ speech synthesizer words
@@ -678,19 +688,6 @@ CREATE LosePhrases
         \ else keep the same color
     endcase ;
 
-: GameOver ( --)
-    \ called when all lives are lost
-    s" Game Over Sucker!" ShowMessage 
-    sdl-close
-    ;
-
-: Wow! ( --)
-    \ you'll never see this executed!
-    s" You completed the game!" ShowMessage 
-    sdl-close
-    ;
-
-
 : CheckTime ( --)
     \ update Time and check if time bar should be updated
     -1 +TO TimeLeft
@@ -717,10 +714,6 @@ CREATE LosePhrases
         page-buf-w text-band-h * 4 * allocate
             abort" Could not allocate page buffer"  TO PageBuffer
     then 
-    PageBuffer 0= if
-        page-buf-w text-band-h * 4 * allocate
-            abort" Could not allocate pagebuffer"  TO PageBuffer
-    then 
 ;
 
 
@@ -733,8 +726,6 @@ CREATE LosePhrases
     0 to ScreenBuffer
     PageBuffer free drop
     0 to PageBuffer
-    PageBuffer free drop
-    0 to PageBuffer
     ;
 
 : (page-surface) ( -- base w h stride )   \ save the surface, point at PageBuffer
@@ -745,6 +736,8 @@ CREATE LosePhrases
     (page-surface)  gray clear  set-surface ;
 : draw-page {: addr len x :} \ a page into the buffer, its left edge at x
     (page-surface) black addr len x 0 text set-surface ;
+: draw-at {: addr len col row :} \ a line into the right-hand page, at a cell
+    (page-surface) black addr len col page-cols + row >xy text set-surface ;
 
 : page-text ( page-num -- addr len )
     case
@@ -755,30 +748,54 @@ CREATE LosePhrases
         true abort" Invalid instruction page"
     endcase ;
 
-: instructions ( -- quit-game? ) {: | disp-arrow? n quit-game? :}
+: hold-page ( -- quit? ) {: | arrow? n quit? :} \ the scrolled-in page, until Fire or Quit
+    begin
+        width-pixels negate arrow? display-instructions
+        n 1 + to n              \ not +to: it stores, not adds, on a local
+        n 4 mod 0= if
+            arrow? invert to arrow?
+        then
+        ScanKeyboard
+        dup Quit? = to quit?
+        Dismiss?
+    until
+    quit? ;
 
+: instructions ( -- quit-game? ) {: | quit-game? :}
     5 1 do
         (frame-map)
         clear-pages
         i 1 > if  i 1- page-text 0 draw-page  then
         i page-text width-pixels draw-page
         scroll-pages
-
-        begin
-            width-pixels negate disp-arrow? display-instructions
-            n 1 + to n              \ not +to: it stores, not adds, on a local
-            n 4 mod 0= if
-                disp-arrow? invert to disp-arrow?
-            then
-            ScanKeyboard 
-            dup Quit? = to quit-game?
-            Dismiss? 
-        until
+        hold-page to quit-game?
         (frame-map-clear)
         quit-game? if leave then
     loop
     quit-game?
     ;
+
+\ The endings: a dispatch from Mission Control scrolls in over the bricks,
+\ spoken as it arrives, with the score and one more number filled in.
+: n>digits ( n -- c-addr u ) 0 <# # # # # # #> ;
+: ending {: addr len n sample -- :}
+    (frame-map)
+    clear-pages
+    addr len width-pixels draw-page
+    Score n>digits  page-cols 5 -  9 draw-at
+    n n>str  page-cols over -  10 draw-at
+    sample Say
+    scroll-pages
+    hold-page drop
+    (say-ch) ch-stop
+    (frame-map-clear)
+    sdl-close ;
+
+: GameOver ( -- )   \ all lives lost: decks cleared is the level died on
+    'PageLost PageLostLen  Level  16-voice  ending ;
+
+: Wow! ( -- )       \ all 25 decks cleared: spare robots, as the panel counted them
+    'PageWin PageWinLen  Lives 1-  15-voice  ending ;
 
 : Game ( level -- ) \ 0: instructions, then level 1
     \ main game playing logic engine
@@ -1049,6 +1066,42 @@ HERE TO 'page4
     s" pad-north           release life" s, nl,
     s" pad-back            quit        " s, nl,
 here 'Page4 - to Page4Len
+
+\ Ending Pages: the score goes at row 9, the second number at row 10
+HERE TO 'PageWin
+  \ s" 12345678901234567890123456789012"
+    s"     You completed the game!    " s, nl, nl,
+
+    s" All 25 power cells recovered.  " s, nl,
+    s" Hyperdrive power restored.     " s, nl,
+    s" Course set for home.           " s, nl, nl,
+
+    s" The robots have earned their   " s, nl,
+    s" rest. So have you.             " s, nl, nl,
+
+    s" Final score:                   " s, nl,
+    s" Spare robots:                  " s, nl, nl,
+
+    s" Mission Control,               " s, nl,
+    s" 6/9/3641                       " s,
+here 'PageWin - to PageWinLen
+
+HERE TO 'PageLost
+  \ s" 12345678901234567890123456789012"
+    s"        Game Over Sucker!       " s, nl, nl,
+
+    s" Your last robot has succumbed  " s, nl,
+    s" to the radiation. The power    " s, nl,
+    s" cells you did not reach lie    " s, nl,
+    s" where they fell, and the ship  " s, nl,
+    s" drifts on in the dark.         " s, nl, nl, nl,
+
+    s" Final score:                   " s, nl,
+    s" Decks cleared:                 " s, nl, nl,
+
+    s" Mission Control,               " s, nl,
+    s" 6/9/3641                       " s,
+here 'PageLost - to PageLostLen
     
 
 
