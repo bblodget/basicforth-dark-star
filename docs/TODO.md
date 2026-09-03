@@ -292,15 +292,6 @@ once.
       and bottom.
       Done when: one name, used everywhere.
 
-- [ ] **`(frame-map)` and `(frame-map-clear)` are the same loop.** They differ
-      only in the tile written, and they agree by hand — the clear shipped once
-      writing nothing at all, pushing 192 values onto the stack instead. A
-      single tile parameter does not express "brick on four rows, empty
-      elsewhere", so the shared part is a `( tile -- )` fill that `(frame-map)`
-      then overlays.
-      Done when: the store happens in one place, and `depth` is unchanged
-      across both.
-
 - [ ] **`instructions` closes a window it did not open.** `open-window` opens
       it, `sdl-close` at the end tears it down. Harmless while the screens run
       before `Game`, wrong the moment they are reachable from a pause key —
