@@ -8,7 +8,7 @@ from kokoro import KPipeline
 
 VOICE, SPEED, SR = "am_adam", 0.95, 24000
 LINES = {
-    "17-mission-intro.wav": "Mission Control to Dark Star. Your hyperdrive is down. Twenty-five power cells are scattered across the ship. Recover them all. Good luck.",
+    "17-mission-intro.wav": "Mission Control to Dark Star. Your hyperdrive is down.",
     "15-mission-win.wav":  "Mission Control to Dark Star. All twenty-five power cells recovered. Hyperdrive restored. Course set for home. Well done.",
     "16-mission-lost.wav": "Mission Control to Dark Star. We have lost contact with your last robot. The mission is over.",
 }

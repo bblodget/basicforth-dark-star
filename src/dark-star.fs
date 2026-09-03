@@ -575,7 +575,7 @@ CREATE LosePhrases
                     pad-north of Release? to (sk-dir) endof \ release life
                 endcase
             endof
-            ev-pad-added of 0 pad-open drop endof
+            ev-pad-added of 0 pad-open 0= if Joystick then endof \ plugged in
         endcase
     repeat
     (sk-dir) ;
@@ -588,6 +588,7 @@ CREATE LosePhrases
     text ;
 
 : Dismiss? ( n -- flag ) dup Fire? = swap Quit? = or ;
+: Turn? ( n -- flag ) dup Dismiss? swap Right? = or ;   \ a page: Right follows the >
 
 0 value (msg-addr)
 0 value (msg-len)
@@ -764,7 +765,7 @@ CREATE LosePhrases
         then
         ScanKeyboard
         dup Quit? = to quit-game?
-        Dismiss?
+        Turn?
     until
     (say-ch) ch-stop        \ dismissing a page cuts off whatever it was saying
     quit-game? ;
