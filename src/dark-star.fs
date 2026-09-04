@@ -862,7 +862,7 @@ HERE TO 'LevelData
 128 C,   9 C,  85 C,  85 C,  85 C,  85 C,
 
  30 C,  86 C, \ level 2
- 16 C,  68 C,  64 C,  69 C,  64 C, 128 C,   0 C,   1 C,   1 C, 129 C,
+ 16 C,  68 C,  64 C,  69 C,  64 C, 128 C,   0 C,   9 C,   1 C, 129 C,
 128 C, 128 C,  68 C, 128 C,   8 C,  17 C,   0 C,   4 C,   8 C,   4 C,
  64 C,  17 C,   8 C,   1 C,   1 C,   4 C,  64 C, 105 C,  64 C,   0 C,
   0 C,   4 C,  16 C,  64 C,   0 C,  16 C,
@@ -907,7 +907,7 @@ HERE TO 'LevelData
   4 C,  85 C,  85 C,  84 C,  25 C, 128 C,   1 C,   1 C,  98 C,  64 C,
  32 C,   4 C,  17 C,   9 C,  66 C,  65 C,  65 C, 134 C,  32 C,   9 C,
  64 C,   9 C,  64 C,   4 C, 102 C,   0 C,   0 C,  16 C,  64 C,   0 C,
-  0 C,  64 C,  85 C,  85 C,  85 C,   0 C,
+  0 C,  64 C,  21 C,  85 C,  85 C,   0 C,
 
  93 C,  36 C, \ level 10
   0 C,  85 C,  85 C,  84 C,  85 C,  32 C,   0 C,   1 C,  64 C,   5 C,
@@ -923,7 +923,7 @@ HERE TO 'LevelData
 
  17 C,  92 C, \ level 12
  80 C,   1 C,  65 C,  84 C,  69 C,  86 C,  21 C,  37 C,  64 C,  40 C,
-  0 C, 129 C,  69 C,   5 C, 129 C, 145 C,  68 C, 133 C,  97 C,  65 C,
+  0 C, 129 C,  69 C,   5 C, 129 C, 145 C,  68 C, 132 C,  97 C,  65 C,
  69 C,   5 C,   1 C,  17 C,  64 C,   8 C,   0 C,   1 C,  64 C,   0 C,
  32 C,   1 C,  85 C,  85 C,  85 C,  85 C,
 

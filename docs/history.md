@@ -28,13 +28,25 @@ code.
 "Original TI game" on the Ace credit screen means a TI *calculator*; Dark Star
 reached the TI-99/4A only with Mark Wills' port.
 
-**The level data is Von Dollen's 1997 table, byte for byte** — his `dstar.asm`,
-z88dk's `dstar.h` and the TurboForth file all begin level 1 with ball 17, box
-30, `%01010101` ×4, `%01000101`. His readme credits the levels themselves to
-the HP-48 and TI-83 versions. The HP-48 library's readme describes the same
-rules in the same words — a dark ball that collects, a dark box that stops at
-clear balls — and is where the game begins; whether "HpDUSS" is Wingbermuehle
-is not stated anywhere.
+**The level data is Von Dollen's 1997 table** — his `dstar.asm`, z88dk's
+`dstar.h` and the TurboForth file are byte for byte the same, all beginning
+level 1 with ball 17, box 30, `%01010101` ×4, `%01000101`. His readme credits
+the levels themselves to the HP-48 and TI-83 versions.
+
+**The first 20 levels are HpDUSS's 1995 designs, decoded from the library
+itself.** `DSTAR.LIB` holds 20 records of 79 nibbles: a 7-nibble header, a
+16×9 wall bitmap and a 16×9 cell bitmap. Seventeen are identical to Von
+Dollen's levels 1–20, in the same order; three differ by one tile each (level
+2 has an extra cell, levels 9 and 12 each lack one wall that the 1997 table
+has). Level 12's walls spell the initials CDK; the wall the 1997 table adds
+sits in the middle of the D and fills it in, so that change looks like a
+transcription slip. This port's table restores those three tiles, so its
+first 20 levels are the 1995 originals and its last five are Von Dollen's
+copy of the TI-83 ones. The library's help text is in French, thanks a
+Mathieu Guilmineau, and
+describes the rules Von Dollen's readme repeats: a "gobeur" that stops only
+at a wall, a square under the same movement rules. Whether "HpDUSS" is
+Wingbermuehle is not stated anywhere; the language suggests not.
 
 **The story text and the character art are Mark Wills' own work.** The Ace
 release's `info.txt` describes bubbles and a box — no hyperdrive, radiation or
