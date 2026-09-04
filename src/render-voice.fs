@@ -16,6 +16,7 @@ needs-cmd piper     Need to install piper to generate new voices
 0 value 12-voice
 0 value 13-voice
 0 value 14-voice
+0 value 18-voice
 
 500 value pause-time
 
@@ -35,6 +36,7 @@ needs-cmd piper     Need to install piper to generate new voices
 	12-voice wav-free    0 to 12-voice
 	13-voice wav-free    0 to 13-voice
 	14-voice wav-free    0 to 14-voice
+	18-voice wav-free    0 to 18-voice
 	snd-close 
 	;
 : go
@@ -55,6 +57,7 @@ needs-cmd piper     Need to install piper to generate new voices
 	s" hurry hurry hurry!" s" voice/12-hurry.wav" voice-render .
 	s" Joystick is on" s" voice/13-joystick.wav" voice-render .
 	s" Keyboard is on" s" voice/14-keyboard.wav" voice-render .
+	s" new team on the way" s" voice/18-new-team.wav" voice-render .
 	;
 
 
@@ -76,6 +79,7 @@ needs-cmd piper     Need to install piper to generate new voices
  	s" voice/12-hurry.wav"    wav-load to 12-voice
  	s" voice/13-joystick.wav" wav-load to 13-voice
  	s" voice/14-keyboard.wav" wav-load to 14-voice
+ 	s" voice/18-new-team.wav" wav-load to 18-voice
 	;
 
 : play-voice ( sample-addr -- )
@@ -97,4 +101,5 @@ needs-cmd piper     Need to install piper to generate new voices
 	12-voice play-voice
 	13-voice play-voice
 	14-voice play-voice
+	18-voice play-voice
 	;

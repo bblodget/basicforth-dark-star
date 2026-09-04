@@ -36,6 +36,7 @@ my-dir 2constant ds-home        \ Save directory that dark-star source is in
 -1 VALUE Speech?                \ true if speech is enabled
 0 VALUE FlashOrbs?              \ when true the orbs will flash
 0 VALUE Quitting?               \ the player asked to leave: end the game now
+0 VALUE Released?               \ the player gave the level up with R
 0 VALUE AnimateRate             \ Animate player every X frames
 0 VALUE ClockRate               \ CheckTime every X frames
 0 VALUE ScreenBuffer            \ ScreenBuffer for Wipe
@@ -114,6 +115,7 @@ width-pixels font-w /          CONSTANT page-cols    \ text columns across one p
 0 VALUE 15-voice
 0 VALUE 16-voice
 0 VALUE 17-voice
+0 VALUE 18-voice
 
 
 \ Create Level Tile Map
@@ -224,6 +226,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     s" voice/15-mission-win.wav"  ds-file +voice to 15-voice
     s" voice/16-mission-lost.wav" ds-file +voice to 16-voice
     s" voice/17-mission-intro.wav" ds-file +voice to 17-voice
+    s" voice/18-new-team.wav"      ds-file +voice to 18-voice
     ;
 
 : free-voice
@@ -244,6 +247,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 	15-voice wav-free    0 to 15-voice
 	16-voice wav-free    0 to 16-voice
 	17-voice wav-free    0 to 17-voice
+	18-voice wav-free    0 to 18-voice
     ;
 
 \ speech synthesizer words
@@ -270,6 +274,9 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 
 : STTA ( --) \ says "Stop! Think! Try again!"
     08-voice say ;
+
+: NewTeam ( --) \ says "new team on the way"
+   18-voice say ;
 
 : Hurry ( --) \ says "hurry hurry hurry!"
     12-voice say ;
@@ -315,8 +322,9 @@ CREATE LosePhrases
    ' STTA ,
 
 : SayEnd ( --)
-  \ at the end of the level (either because all orbs collected or out of time)
-  \ call either one of the four win phrases or one of the four lose phrases
+  \ at the end of the level: a win phrase, a lose phrase, or for a level
+  \ given up with R, the one line that fits a deliberate choice
+   Released? IF NewTeam EXIT THEN
    Speech? IF 
      AllOrbs? IF
        WinPhrases
@@ -340,7 +348,8 @@ CREATE LosePhrases
     0 TO RobotFrame#
     Ball TO IsPlayer?
     black TO orb-color-fg
-    FALSE TO FlashOrbs? ;
+    FALSE TO FlashOrbs?
+    FALSE TO Released? ;
 
 : C@++ ( addr -- val addr+1)
     \ fetches a byte from addr and leaves the next address on top of stack
@@ -606,7 +615,7 @@ CREATE LosePhrases
         Right? OF MoveRight ENDOF
         Down?  OF MoveDown  ENDOF
         Up?    OF MoveUp    ENDOF
-        Release?  OF 4 to TimeLeft ENDOF
+        Release?  OF true to Released? 4 to TimeLeft ENDOF
         Quit?  OF true to Quitting? ENDOF
         Fire?  OF
             IsPlayer? invert TO IsPlayer?

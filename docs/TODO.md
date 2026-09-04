@@ -94,8 +94,8 @@ What is left is what they *do*.
 - [x] **Decide what Release costs — a life, decided 2026-09-02.** `Release?`
       sets `4 to TimeLeft`, ending the level as running out of time does: a
       lose phrase, a wipe, a life gone. The instruction screen now says so
-      ("release life"). The lose phrase on release is still the out-of-time
-      one; a release-specific line would be a nicety, not a fix.
+      ("release life"). Since 2026-09-04 a release says "new team on the way"
+      instead of a random lose phrase.
 
       Done when: releasing a life is either acknowledged differently from a
       timeout, or the decision to leave it identical is written down here.

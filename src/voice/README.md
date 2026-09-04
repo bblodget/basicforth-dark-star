@@ -1,8 +1,9 @@
 # Rendered speech
 
-The 17 WAVs here are Dark Star's entire vocabulary, rendered ahead of time and
+The 18 WAVs here are Dark Star's entire vocabulary, rendered ahead of time and
 played at run time by `dark-star.fs`. Two voices speak: the ship's computer
-(01–14) and Mission Control (15–17), whose dispatches open and end the game. They
+(01–14 and 18) and Mission Control (15–17), whose dispatches open and end the
+game. They
 are committed rather than built, for two reasons: piper is non-deterministic,
 so re-rendering the same text gives different audio, and a copy of the game
 should not need a text-to-speech engine installed in order to speak.
@@ -24,7 +25,8 @@ listen afterwards.
 
 ## The ship's computer, and where its terms are
 
-01–14, rendered 2026-08-15 with **piper**, voice **`en_US-libritts-high`**.
+01–14 (2026-08-15) and 18 (2026-09-04), rendered with **piper**, voice
+**`en_US-libritts-high`**.
 
 - **engine** — `piper-tts`, which declares GPL-3.0-or-later in its package
   metadata (`pip show piper-tts`).
