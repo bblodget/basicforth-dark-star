@@ -73,14 +73,9 @@ of intent — not automatically the right answer, since some of its constraints
       written to work around it, are gone. Checked: with speech off, every
       voice word in turn leaves `depth` at 0.
 
-- [ ] **`ShowMessage`'s stack comment is wrong.** It says
-      `( c-addr u -- n ) \ n= the input that dismissed it`, but `Dismiss?`
-      consumes the `n` and `UNTIL` consumes the flag, so nothing is returned.
-      No caller uses the value, so nothing is broken today — but see the pause
-      and quit items below, which both want exactly that value.
-
-      Done when: either the comment matches the code, or the value is really
-      returned and a caller uses it.
+- [x] **`ShowMessage`'s stack comment is wrong — DONE 2026-09-04.** It now
+      returns the input that dismissed it, as the comment always said, and the
+      pause screen uses the value to tell Fire from Quit.
 
 ---
 
@@ -105,21 +100,14 @@ What is left is what they *do*.
       Done when: releasing a life is either acknowledged differently from a
       timeout, or the decision to leave it identical is written down here.
 
-- [ ] **Decide what Quit does.** Today `Quit?` sets `1 to Lives 4 to TimeLeft`,
-      so quitting plays a lose phrase, wipes, drops to zero lives and shows the
-      Game Over dispatch. It works, and it does leave the player at a normal
-      ending rather than dumping them at the prompt — but it takes several
-      seconds to honour a request to stop.
+- [x] **Decide what Quit does — DONE 2026-09-04.** Esc leaves at once, as it
+      does on the intro and ending screens: `Quitting?` ends the level loop and
+      `Game` closes the window before any phrase, wipe or dispatch. Forfeiting
+      is no longer what Esc means; a player who wants the dispatch can lose.
 
-      Done when: quitting either leaves promptly or the delay is deliberate.
-
-- [ ] **Let Quit dismiss the pause screen.** `Dismiss?` already accepts Fire or
-      Quit, so `esc` closes the pause overlay — and then the game resumes,
-      because `ShowMessage` throws away which one it was. Quitting from the
-      pause screen is the obvious thing to try and currently does nothing.
-
-      Done when: `esc` from the pause screen ends the game. Depends on the
-      `ShowMessage` return-value item above.
+- [x] **Let Quit dismiss the pause screen — DONE 2026-09-04.** The Pause arm
+      reads what dismissed the overlay; Quit sets `Quitting?` and the game
+      leaves, Fire resumes as before.
 
 - [x] **A single entry word — DONE 2026-09-02.** Starting the game had been
       `on-start` then `1 Game`, two words and a magic number. The original had

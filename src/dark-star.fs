@@ -35,6 +35,7 @@ my-dir 2constant ds-home        \ Save directory that dark-star source is in
 0 VALUE FrameCount              \ used to trigger animation after "x" frames
 -1 VALUE Speech?                \ true if speech is enabled
 0 VALUE FlashOrbs?              \ when true the orbs will flash
+0 VALUE Quitting?               \ the player asked to leave: end the game now
 0 VALUE AnimateRate             \ Animate player every X frames
 0 VALUE ClockRate               \ CheckTime every X frames
 0 VALUE ScreenBuffer            \ ScreenBuffer for Wipe
@@ -577,7 +578,7 @@ CREATE LosePhrases
     to (msg-len) to (msg-addr)
     begin 
         frame-begin (draw-board) (msg-addr) (msg-len) Banner frame-end
-        ScanKeyboard Dismiss?
+        ScanKeyboard dup Dismiss?
     until ;
 
 
@@ -606,12 +607,14 @@ CREATE LosePhrases
         Down?  OF MoveDown  ENDOF
         Up?    OF MoveUp    ENDOF
         Release?  OF 4 to TimeLeft ENDOF
-        Quit?  OF 1 to Lives 4 to TimeLeft ENDOF
+        Quit?  OF true to Quitting? ENDOF
         Fire?  OF
             IsPlayer? invert TO IsPlayer?
             BusyNoise Completed
         ENDOF
-        Pause? OF s" PAUSED  Press FIRE" ShowMessage ENDOF
+        Pause? OF
+            s" PAUSED  Press FIRE" ShowMessage Quit? = IF true to Quitting? THEN
+        ENDOF
     ENDCASE ;
 
 5 VALUE (snd-duration)
@@ -803,6 +806,7 @@ CREATE LosePhrases
     1- TO Level    
     3 TO Lives
     0 TO Score
+    false TO Quitting?
     sdl-fps 2/ 1 max to ClockRate
     sdl-fps 5 / 1 max to AnimateRate
     BEGIN
@@ -818,7 +822,8 @@ CREATE LosePhrases
             FrameCount ClockRate   MOD 0= IF CheckTime THEN
             FlashOrbs? IF FlashOrbs THEN
             DrawBoard
-        AllOrbs? TimeLeft 4 <= OR UNTIL
+        AllOrbs? TimeLeft 4 <= OR Quitting? OR UNTIL
+        Quitting? IF sdl-close EXIT THEN    \ Esc leaves at once, as on every other screen
         SayEnd
         TimeLeft 4 <= IF 
             -1 +TO Lives Wipe
