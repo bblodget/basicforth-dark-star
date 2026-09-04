@@ -205,22 +205,9 @@ What is left is what they *do*.
       arrives, or at the start of a level when the intro is skipped), and the
       TI's hardware `SCROLL` slide (the buffer blit replaces it).
 
-- [ ] **Calm the voice down.** Switching between ball and robot calls
-      `Completed`, which speaks every time — flip back and forth quickly and
-      the phrases queue up behind each other, because a channel is a sequential
-      queue and each `wav-play-on` joins the line.
-
-      `GoGoGo` already solves this exact problem one line away:
-
-          : GoGoGo ( --)  Talking? 0= IF 12-voice say THEN ;
-
-      So the fix is the same guard on `Completed`. Preferring "drop it" over
-      "interrupt" is the right call here — a half-spoken phrase cut off mid-word
-      sounds like a fault, whereas silence just sounds like the game had nothing
-      to say.
-
-      Done when: switching repeatedly during play never queues a second phrase,
-      and the guard is on `Completed` rather than duplicated at its call site.
+- [x] **Calm the voice down — DONE 2026-09-04.** `Completed` exits while
+      `Talking?`, the guard `GoGoGo` already had, so a switch during a phrase
+      says nothing rather than joining the channel's queue.
 
 ---
 

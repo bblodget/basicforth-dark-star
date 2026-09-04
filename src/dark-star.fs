@@ -274,7 +274,9 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     12-voice say ;
 
 : Completed ( --)
-  \ says one of three phrases when switching between ball and robot 
+  \ says one of three phrases when switching between ball and robot;
+  \ nothing if still talking, so quick switches don't queue phrases up
+   Talking? IF EXIT THEN
    3 RND CASE
      0 OF 09-voice ENDOF \ "Command completed"
      1 OF 10-voice ENDOF \ "Okay, done"
