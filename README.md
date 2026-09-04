@@ -85,4 +85,4 @@ A port of Mark Wills' [TurboForth version of Dark
 Star](http://turboforth.net/fun/darkstar.html) for the TI-99/4A, which
 descends from a 1997 calculator game by way of a C conversion and the Jupiter
 Ace. The lineage, where the text and art come from, and what is known about
-their licences, is in `docs/history.md`.
+their licences, is in [docs/history.md](docs/history.md).
