@@ -31,6 +31,14 @@ instructions by JAAT" refers to that screen. Of the graphics, his page says:
 look and feel of the graphics, adding a timer element and 3 lives."* The UDGs
 are his drawings of the Ace designs; `art.fs` credits him correctly.
 
+This port's story pages are his blocks 2–4 as listed on his page, with two
+typos corrected. Page 4, the key table, is rewritten for this port's keys and
+gamepad, and the joystick-or-keyboard screen is not ported: the game probes.
+The opening hail from Mission Control and the two ending screens are this
+port's own, written in 2026; the TurboForth source printed "Game Over Sucker!"
+or "You completed the game!" and stopped, and those two lines are kept as the
+endings' titles. `src/voice/README.md` records how both voices were made.
+
 ## Licences
 
 None is stated anywhere in the chain except z88dk's, which is the Clarified
@@ -52,97 +60,6 @@ chain. Precedent, not a grant.
 
 Porting is this game's whole history — five platforms, each crediting its
 predecessors.
-
----
-
-## 1. Welcome
-
-              Welcome to DarkStar!
-
-    Your ship's hyperdrive has blown
-    out and the only way to restore
-    power is to collect the hyper
-    drive power cells which have
-    been scattered randomly across
-    the 25 levels of your ship.
-
-    Unfortunately, the radiation
-    emitted by the cells is far too
-    high for humans. You cannot do
-    it yourself. You must direct
-    two robots in order to collect
-    the cells. The first robot can
-    collect the cells. The second
-
-## 2. (continues)
-
-    robot cannot collect any cells,
-    it can only move around the deck
-    and thus can only be used as a
-    'blocker' unit to make cells
-    accessible to the first robot.
-
-    There's a further added problem!
-    Due to the high levels of radio-
-    activity good radio communication
-    to the robots is not possible,
-    restricting the control you have
-    over the two robots. Movement in
-    the four directions is possible,
-    but it is not possible to stop
-    their movement! They will only
-    stop when they hit an object!
-
-## 3. (continues)
-
-    To complete your mission, you
-    must collect all the power cells
-    from all 25 decks of the ship.
-
-    Oh yes, and the robots can only
-    survive for a limited amount of
-    time before succumbing to the
-    effects of radiation, so be as
-    fast as you can, you only have a
-    limited supply of robots!
-
-    Good luck!
-
-    Sent via Mission Control,
-    6/9/3641
-
----
-
-## Endings
-
-The two ending screens are this port's own, written in 2026 as further
-dispatches from Mission Control, which also speaks a short opening line as
-the first story page arrives. The TurboForth source printed "Game Over
-Sucker!" or "You completed the game!" and stopped; those two lines are kept as
-the titles. Mission Control speaks them in a second
-voice; `src/voice/README.md` records how both voices were made.
-
----
-
-## Controls
-
-**Screen 4 is rewritten for this port's keys.**
-
-                Robot Control
-
-    Keyboard:
-    Arrow keys or W A S D to move
-    Enter or Space      select robot
-    P                   pause
-    R                   new team
-    Esc                 quit
-
-    Gamepad:
-    d-pad               to move
-    pad-south           select robot
-    pad-start           pause
-    pad-north           new team
-    pad-back            quit
 
 ## Sources
 

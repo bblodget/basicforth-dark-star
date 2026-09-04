@@ -9,4 +9,4 @@ Run:         dark-star
 Requires:    sdl3.fs sound.fs font-vga-8x8.fs pad.fs wav.fs graphics.fs
 Author:      Brandon Blodget
 Homepage:    https://github.com/bblodget/basicforth-dark-star
-Description: A really fun game.
+Description: A sliding-robot puzzle game: 25 decks of power cells, against a clock.
