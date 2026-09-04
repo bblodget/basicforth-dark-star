@@ -91,11 +91,11 @@ licence of their own; [docs/history.md](docs/history.md) says which is whose.
 
 A port of Mark Wills' [TurboForth version of Dark
 Star](http://turboforth.net/fun/darkstar.html) for the TI-99/4A, which
-descends from a 1995 calculator game by way of a C conversion and the Jupiter
-Ace. The lineage, where the text and art come from, and what is known about
+descends from a 1995 HP-48 assembly game by way of a C conversion and the
+Jupiter Ace. The lineage, where the text and art come from, and what is known about
 their licences, is in [docs/history.md](docs/history.md).
 
-The first 20 decks are decoded from the 1995 HP-48 library itself. Deck 12's
+The first 20 decks are decoded from the 1995 HP-48 game itself. Deck 12's
 walls spell "CDK" ([screenshot](images/dark-star-level12.png)); the 1997
 table, and everything built on it, carried one extra wall that filled in the
 D. This port puts it back the way it was drawn in the 1995 original.

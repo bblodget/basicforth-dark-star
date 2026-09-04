@@ -6,9 +6,16 @@ code.
 
 ## Lineage
 
-    "HpDUSS"                      DsTaR, HP-48 library, 10 Oct 1995: the game
-                                    and its first 20 levels; on hpcalc.org,
-                                    binary only
+    Mathieu Guilmineau            STAR, HP-48, Saturn assembly: the game and
+                                    its 20 levels, published with commented
+                                    source in Loïc Fieux's book "HP 48 :
+                                    Faites vos jeux en assembleur" (Dunod,
+                                    1995), which credits him and says STAR
+                                    takes its rules from The Tinies
+      -> "HpDUSS"                   DsTaR, HP-48 library 1500, dated
+                                    08/10/1995: STAR's code and level data
+                                    wrapped in a library with an ABOUT that
+                                    thanks Guilmineau; on hpcalc.org
     Joe Wingbermuehle             DStar, TI-83, Z80 asm: the last 5 levels;
                                     v1.6 of 24 May 1997 on ticalc.org, ten
                                     levels, binary, "the same game as the
@@ -33,20 +40,27 @@ reached the TI-99/4A only with Mark Wills' port.
 level 1 with ball 17, box 30, `%01010101` ×4, `%01000101`. His readme credits
 the levels themselves to the HP-48 and TI-83 versions.
 
-**The first 20 levels are HpDUSS's 1995 designs, decoded from the library
-itself.** `DSTAR.LIB` holds 20 records of 79 nibbles: a 7-nibble header, a
-16×9 wall bitmap and a 16×9 cell bitmap. Seventeen are identical to Von
+**The first 20 levels are STAR's, decoded from the library itself.**
+`DSTAR.LIB` holds 20 records of 79 nibbles: a 7-nibble header, a 16×9 wall
+bitmap and a 16×9 cell bitmap — the object the book calls `TABL`, a
+`GROB 1 791`, and prints as four strings to type in; the printed nibbles
+match the library's. The library's code object matches the book's G/GX
+`STAR` listing the same way. Seventeen are identical to Von
 Dollen's levels 1–20, in the same order; three differ by one tile each (level
 2 has an extra cell, levels 9 and 12 each lack one wall that the 1997 table
 has). Level 12's walls spell the initials CDK; the wall the 1997 table adds
 sits in the middle of the D and fills it in, so that change looks like a
 transcription slip. This port's table restores those three tiles, so its
 first 20 levels are the 1995 originals and its last five are Von Dollen's
-copy of the TI-83 ones. The library's help text is in French, thanks a
-Mathieu Guilmineau, and
-describes the rules Von Dollen's readme repeats: a "gobeur" that stops only
-at a wall, a square under the same movement rules. Whether "HpDUSS" is
-Wingbermuehle is not stated anywhere; the language suggests not.
+copy of the TI-83 ones. The library's help text is in French — a "gobeur"
+that stops only at a wall, a square under the same movement rules, the rules
+Von Dollen's readme repeats — and ends "MERCI A MATHIEU GUILMINEAU". Who
+"HpDUSS" is, the library does not say.
+
+**Before the HP-48: The Tinies.** The book introduces STAR as a game in the
+manner of The Tinies, the 1991 Macintosh puzzle game by Atreid Concept
+(published by Loriciels), whose pieces likewise move only until they meet
+something. That is the earliest ancestor named by anyone in the chain.
 
 **The story text and the character art are Mark Wills' own work.** The Ace
 release's `info.txt` describes bubbles and a box — no hyperdrive, radiation or
@@ -89,9 +103,10 @@ carry no stated licence.
 
 ## Credits
 
-Porting is this game's whole history, one platform after another. From
-Von Dollen's 1997 port on, each version credits the ones before it; the two
-calculator originals name no predecessor, and neither names the other.
+Porting is this game's whole history, one platform after another. The book
+credits Guilmineau and names The Tinies; the HP-48 library thanks
+Guilmineau; from Von Dollen's 1997 port on, each version credits the ones
+before it. The TI-83 version names no predecessor.
 
 ## Sources
 
@@ -111,10 +126,18 @@ calculator originals name no predecessor, and neither names the other.
   <https://www.ticalc.org/archives/files/fileinfo/19/1989.html>
 - The fbForth port, on the AtariAge fbForth thread:
   <https://forums.atariage.com/topic/210660-fbforth%E2%80%94ti-forth-with-file-based-block-io-post-1-updated-06052024/page/53/#comment-3534167>
-- The HP-48 original, DsTaR by "HpDUSS", 1995:
+- STAR's source: Loïc Fieux, *HP 48 : Faites vos jeux en assembleur*,
+  Dunod, 1995, ISBN 2 10 002358 6; chapters 29 (S/SX) and 33 (G/GX). Scanned
+  at <https://literature.hpcalc.org/items/1578>
+- The same game and credit in print a second time: "Un jeu en assembleur
+  sur HP-48 !", *Génération Électronique* No. 21, September 1995, pp. 16–17,
+  with `TABL` printed in full:
+  <https://retronik.silicium.org/DOCUMENTS/revues/generation-electronique/1995/GE21_09-1995.pdf>
+- The Tinies: <https://en.wikipedia.org/wiki/The_Brainies>
+- The HP-48 library, DsTaR by "HpDUSS", 1995:
   <https://www.hpcalc.org/details/912>. An independent search that found
-  nothing earlier, and notes the initials "CDK" drawn into three of its
-  levels: <https://www.moria.us/games/dstar/play>
+  nothing earlier than the library, and notes the initials "CDK" drawn into
+  three of its levels: <https://www.moria.us/games/dstar/play>
 - The TI-83 version, DStar by Joe Wingbermuehle; v1.6 (1997):
   <https://www.ticalc.org/archives/files/fileinfo/51/5128.html>; v2.6 (2000),
   with source: <https://www.ticalc.org/archives/files/fileinfo/108/10888.html>,
