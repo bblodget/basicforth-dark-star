@@ -360,7 +360,7 @@ CREATE LosePhrases
     gray 0 18 >xy width-pixels 48 fill-rect
     black s" Time"       0  18 >xy text
     black Score n>score  0  19 >xy text
-    black s" Extra Lives:"     19 19 >xy text
+    black s" Spare Teams:"     19 19 >xy text
     black Lives 1- 0 max n>str 31 19 >xy text
     black s" Level:"     0  20 >xy text
     black Level 1+ n>str 6  20 >xy text
@@ -804,7 +804,7 @@ CREATE LosePhrases
 : GameOver ( -- )   \ all lives lost: decks cleared is the level died on
     'PageLost PageLostLen  Level  16-voice  ending ;
 
-: Wow! ( -- )       \ all 25 decks cleared: spare robots, as the panel counted them
+: Wow! ( -- )       \ all 25 decks cleared: spare teams, as the panel counted them
     'PageWin PageWinLen  Lives 1-  15-voice  ending ;
 
 : Game ( level -- ) \ 0: instructions, then level 1
@@ -1092,7 +1092,7 @@ HERE TO 'PageWin
     s" rest. So have you.             " s, nl, nl,
 
     s" Final score:                   " s, nl,
-    s" Spare robots:                  " s, nl, nl,
+    s" Spare teams:                   " s, nl, nl,
 
     s" Mission Control,               " s, nl,
     s" 6/9/3641                       " s,
@@ -1102,7 +1102,7 @@ HERE TO 'PageLost
   \ s" 12345678901234567890123456789012"
     s"        Game Over Sucker!       " s, nl, nl,
 
-    s" Your last robot has succumbed  " s, nl,
+    s" Your last robots have succumbed" s, nl,
     s" to the radiation. The power    " s, nl,
     s" cells you did not reach lie    " s, nl,
     s" where they fell, and the ship  " s, nl,

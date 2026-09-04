@@ -187,7 +187,7 @@ What is left is what they *do*.
       deliberate at `sdl-scale 4`.
 
 - [ ] **Put the controls in the status area during play.** The status area
-      currently shows Time, Score, Extra Lives and Level. Pause, release and
+      currently shows Time, Score, Spare Teams and Level. Pause, release and
       quit are undiscoverable — nothing on screen names them.
 
       The constraint is space: `InfoPanel` already fills rows 18–20 across all
@@ -203,7 +203,7 @@ What is left is what they *do*.
       in. The original's "Game Over Sucker!" is its title.
 
 - [x] **Build the win state — DONE 2026-09-03.** Same screen, the win
-      dispatch: "You completed the game!", score, spare robots, and Mission
+      dispatch: "You completed the game!", score, spare teams, and Mission
       Control's voice. Both endings are `ending`, fed a page, a number and a
       sample.
 
