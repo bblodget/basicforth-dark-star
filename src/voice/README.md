@@ -25,8 +25,8 @@ listen afterwards.
 
 ## The ship's computer, and where its terms are
 
-01–14 (2026-08-15) and 18 (2026-09-04), rendered with **piper**, voice
-**`en_US-libritts-high`**.
+01–14 (2026-08-15; 01 re-rendered 2026-09-04) and 18 (2026-09-04), rendered
+with **piper**, voice **`en_US-libritts-high`**.
 
 - **engine** — `piper-tts`, which declares GPL-3.0-or-later in its package
   metadata (`pip show piper-tts`).

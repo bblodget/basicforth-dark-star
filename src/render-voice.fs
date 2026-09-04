@@ -40,7 +40,7 @@ needs-cmd piper     Need to install piper to generate new voices
 	snd-close 
 	;
 : go
-	s" you win!" s" voice/01-you-win.wav" voice-render .
+	s" deck cleared!" s" voice/01-deck-cleared.wav" voice-render .
 	s" good work!" s" voice/02-good-work.wav" voice-render .
 	s" well done!" s" voice/03-well-done.wav" voice-render .
 	s" very good!" s" voice/04-very-good.wav" voice-render .
@@ -62,7 +62,7 @@ needs-cmd piper     Need to install piper to generate new voices
 
 
 : load-voice
-	s" voice/01-you-win.wav"   wav-load to 01-voice
+	s" voice/01-deck-cleared.wav" wav-load to 01-voice
  	s" voice/02-good-work.wav" wav-load to 02-voice
  	s" voice/03-well-done.wav" wav-load to 03-voice
  	s" voice/04-very-good.wav" wav-load to 04-voice

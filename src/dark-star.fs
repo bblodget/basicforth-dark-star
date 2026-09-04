@@ -205,7 +205,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     wav-load dup 0= if 0 to Speech? then ;
 
 : load-voice
-    s" voice/01-you-win.wav"   ds-file +voice to 01-voice
+    s" voice/01-deck-cleared.wav" ds-file +voice to 01-voice
     s" voice/02-good-work.wav" ds-file +voice to 02-voice
     s" voice/03-well-done.wav" ds-file +voice to 03-voice
     s" voice/04-very-good.wav" ds-file +voice to 04-voice
@@ -251,7 +251,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
     ;
 
 \ speech synthesizer words
-: YouWin ( --) \ says "you win" via speech synth
+: DeckCleared ( --) \ says "deck cleared"
     01-voice say ;
 
 : GoodWork ( --) \ says "good work"
@@ -307,7 +307,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 \ create vector table for level completion phrases
 \ at the end of each level, 1 of the 4 phrase routines will be executed
 CREATE WinPhrases
-   ' YouWin ,
+   ' DeckCleared ,
    ' GoodWork ,
    ' WellDone ,
    ' VeryGood ,
