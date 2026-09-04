@@ -48,7 +48,7 @@ my-dir 2constant ds-home        \ Save directory that dark-star source is in
 16 CONSTANT Up?                 \ comparison check for up
 32 CONSTANT Quit?               \ comparison check for quit
 64 CONSTANT Pause?              \ comparison check for pause
-128 CONSTANT Release?           \ comparison check for release life
+128 CONSTANT Release?           \ comparison check for new team (give the level up)
 448 CONSTANT TimeReset          \ starting time value
 
 \ TMS9918A palette, by the (0-based) COLOR numbers in the original:
@@ -367,6 +367,7 @@ CREATE LosePhrases
     black Lives 1- 0 max n>str 31 19 >xy text
     black s" Level:"     0  20 >xy text
     black Level 1+ n>str 6  20 >xy text
+    black s" P pause   R new team   Esc quit"  1 23 >xy text
     DrawTimeBar
     ;
 
@@ -530,7 +531,6 @@ CREATE LosePhrases
             ev-keydown of
                 sdl-key case
                     key-esc of Quit?     to (sk-dir) endof \ quit
-                    key-q   of Quit?     to (sk-dir) endof \ quit
                     key-up     of Up?    to (sk-dir) endof \ up
                     [char] w   of Up?    to (sk-dir) endof \ up
                     key-left   of Left?  to (sk-dir) endof \ left
@@ -542,7 +542,7 @@ CREATE LosePhrases
                     key-enter  of Fire?  to (sk-dir) endof \ fire
                     key-space  of Fire?  to (sk-dir) endof \ fire
                     [char] p   of Pause? to (sk-dir) endof \ pause
-                    [char] r   of Release? to (sk-dir) endof \ release
+                    [char] r   of Release? to (sk-dir) endof \ new team
                 endcase
             endof
             ev-pad-down of
@@ -554,7 +554,7 @@ CREATE LosePhrases
                     pad-right of  Right? to (sk-dir) endof \ right
                     pad-south of  Fire?  to (sk-dir) endof \ fire
                     pad-start of  Pause? to (sk-dir) endof \ pause
-                    pad-north of Release? to (sk-dir) endof \ release life
+                    pad-north of Release? to (sk-dir) endof \ new team
                 endcase
             endof
             ev-pad-added of 0 pad-open 0= if Joystick then endof \ plugged in
@@ -1057,14 +1057,14 @@ HERE TO 'page4
     s" Arrow keys or W A S D to move   " s, nl,
     s" Enter or Space      select robot" s, nl,
     s" P                   pause       " s, nl,
-    s" R                   release life" s, nl,
-    s" Esc or Q            quit        " s, nl, nl,
+    s" R                   new team    " s, nl,
+    s" Esc                 quit        " s, nl, nl,
 
     s" Gamepad:                        " s, nl,
     s" d-pad               to move     " s, nl,
     s" pad-south           select robot" s, nl,
     s" pad-start           pause       " s, nl,
-    s" pad-north           release life" s, nl,
+    s" pad-north           new team    " s, nl,
     s" pad-back            quit        " s, nl,
 here 'Page4 - to Page4Len
 

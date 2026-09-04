@@ -129,35 +129,17 @@ What is left is what they *do*.
 
 ## Presentation
 
-- [ ] **Banner vs status area — one flag, two placements.** `Banner` is
-      currently a bottom-of-screen renderer (it draws at `y 22`, inside the
-      info panel), centred horizontally. The idea is a placement flag so the
-      same text can appear across the middle of the playfield instead.
+- [x] **Banner vs status area — DROPPED 2026-09-04.** The case was Game Over
+      and Pause across the middle of the board. Game Over has its own screen
+      now, so the one message left is the pause line on row 22, which reads
+      fine where it is; a placement flag for one message is not worth having.
 
-      Worth settling while designing rather than after: a mid-screen banner
-      covers the board, which is right for Game Over and wrong for a hint. So
-      the flag may really be a property of the *message*, not a mode the caller
-      sets — pause and game-over want the middle, a control hint wants the
-      status line.
-
-      Layout facts, so the aesthetics can be judged on paper first: the screen
-      is 256×192 at `4 to sdl-scale`, the font is 8×8, so it is 32×24
-      characters. The playfield is 16×9 tiles of 16px = rows 0–17. `InfoPanel`
-      owns rows 18–23.
-
-      Done when: a message can be placed in either position, and both look
-      deliberate at `sdl-scale 4`.
-
-- [ ] **Put the controls in the status area during play.** The status area
-      currently shows Time, Score, Spare Teams and Level. Pause, release and
-      quit are undiscoverable — nothing on screen names them.
-
-      The constraint is space: `InfoPanel` already fills rows 18–20 across all
-      32 columns, so a hint line needs either row 21 or a re-layout. Check what
-      fits before deciding what to say.
-
-      Done when: a first-time player can find pause, release and quit without
-      being told.
+- [x] **Put the controls in the status area during play — DONE 2026-09-04.**
+      Row 23, the bottom line, reads `P pause   R new team   Esc quit`;
+      keyboard only, since the keyboard always works and pad users have page 4.
+      Along the way: "release life" became "new team" everywhere, to match
+      Spare Teams, and Q is no longer a quit key — it sits beside W A S D, and
+      quitting is instant now.
 
 - [x] **Make the Game Over message its own screen — DONE 2026-09-03.** A
       dispatch from Mission Control scrolls in over the bricks after the wipe,

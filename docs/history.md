@@ -134,14 +134,14 @@ voice; `src/voice/README.md` records how both voices were made.
     Arrow keys or W A S D to move
     Enter or Space      select robot
     P                   pause
-    R                   release life
-    Esc or Q            quit
+    R                   new team
+    Esc                 quit
 
     Gamepad:
     d-pad               to move
     pad-south           select robot
     pad-start           pause
-    pad-north           release life
+    pad-north           new team
     pad-back            quit
 
 ## Sources
