@@ -67,37 +67,11 @@ of intent — not automatically the right answer, since some of its constraints
       `ScreenBuffer 0= if ... then` allocation makes it self-sufficient rather
       than order-dependent.
 
-- [ ] **`Say` does not drop its sample when speech is off.**
-
-      : Say ( sample -- )  Speech? if (say-ch) wav-play-on then ;
-
-  With `Speech?` false the `if` is skipped and the sample stays on the stack,
-  so the documented `( sample -- )` holds only when speech is on. Measured on a
-  checkout with no `voice/`, calling each voice word once from a clean stack:
-
-  | word | depth after |
-  |------|-------------|
-  | `SayEnd` | 0 |
-  | `Completed` | +1 |
-  | `GoGoGo` | +1 |
-  | `Hurry` | +1 |
-  | `Joystick` | 0 |
-  | `Keyboard` | 0 |
-  | `0 Say` | +1 |
-
-  This is the same fault `SayEnd` had, one level down and still live: these run
-  during play, not at level end. `Completed` fires on every ball/robot switch,
-  `GoGoGo` at every level start, `Hurry` at the 100 mark — so on a machine
-  without voices the stack grows for as long as the session lasts.
-
-  `Joystick` and `Keyboard` come out clean only because each carries its own
-  outer `Speech? IF`, written to work around this. Fixing `Say` makes those
-  guards redundant rather than wrong.
-
-      : Say ( sample -- )  Speech? if (say-ch) wav-play-on else drop then ;
-
-  Done when: with `voice/` absent, calling every voice word in turn leaves
-  `depth` at 0.
+- [x] **`Say` does not drop its sample when speech is off — DONE 2026-09-04.**
+      `Say` now drops the sample on the `else` branch, so `( sample -- )` holds
+      either way; the outer `Speech? IF` guards on `Joystick` and `Keyboard`,
+      written to work around it, are gone. Checked: with speech off, every
+      voice word in turn leaves `depth` at 0.
 
 - [ ] **`ShowMessage`'s stack comment is wrong.** It says
       `( c-addr u -- n ) \ n= the input that dismissed it`, but `Dismiss?`

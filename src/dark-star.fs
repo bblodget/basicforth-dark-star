@@ -194,7 +194,7 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
 
 1 constant (say-ch)
 : Say ( sample -- )
-    Speech? if (say-ch) wav-play-on then ;
+    Speech? if (say-ch) wav-play-on else drop then ;
 
 : Talking? ( -- flag ) (say-ch) ch-playing? ;
 
@@ -286,10 +286,10 @@ create RobotFrames RobotUDG1 , RobotUDG2 , RobotUDG3 , RobotUDG4 ,
   Talking? 0= IF 12-voice say THEN ;
 
 : Joystick ( --) \ says "joystick is on"
-   Speech? IF 13-voice say THEN ;
+   13-voice say ;
 
 : Keyboard ( --) \ says "keyboard is on"
-   Speech? IF 14-voice say THEN ;
+   14-voice say ;
 
 : SayControls ( -- ) \ which of the two is driving
    pad? if Joystick else Keyboard then ;
