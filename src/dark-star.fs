@@ -367,27 +367,9 @@ CREATE LosePhrases
     DrawTimeBar
     ;
 
-: (frame-map) ( -- ) \ bricks on the two top and two bottom rows
-    screen-height-tiles 0 do
-        width-tiles 0 do
-            j 2 < j screen-height-tiles 2 - >= or
-            if tile-brick else tile-empty then
-            i j level-tile !
-        loop
-    loop ;
 
-: (frame-map-clear) ( -- ) \ clear the frame map
-    screen-height-tiles 0 do
-        width-tiles 0 do
-            tile-empty
-            i j level-tile !
-        loop
-    loop ;
-
-
-: (height-draw-tiles) ( height -- ) \ specify the height
-    \ height enables us to select play area vs whole screen.
-    ( height ) 0 do    \ j row
+: (draw-tiles) ( -- ) \ Draw the board tiles
+    height-tiles 0 do    \ j row
         width-tiles 0 do \ i column
             i dup to Column  j dup to Row  level-tile @
             case
@@ -399,9 +381,6 @@ CREATE LosePhrases
             endcase
         loop
     loop ;
-
-: (draw-tiles) ( -- ) \ Draw the board tiles
-    height-tiles (height-draw-tiles) ;
 
 : (draw-board) ( -- )  \ everything except frame begin/end
     (draw-tiles)
@@ -664,9 +643,16 @@ CREATE LosePhrases
     3 +LOOP
     ;
 
+: (draw-frame) ( -- ) \ bricks on the two top and two bottom rows, straight
+    screen-height-tiles 0 do            \ to the screen: no map, and nothing
+        i 2 < i screen-height-tiles 2 - >= or if     \ drawn where the page goes
+            width-tiles 0 do  i j set-pos DrawBrick  loop
+        then
+    loop ;
+
 : display-instructions {: xpos arrow? -- :}
     frame-begin
-    screen-height-tiles (height-draw-tiles)
+    (draw-frame)
     PageBuffer xpos text-band-y page-buf-w text-band-h blit
     arrow? if
         black s" >" width-pixels font-w -  text-band-y text-band-h + font-h -  text
@@ -772,7 +758,6 @@ CREATE LosePhrases
 
 : instructions ( -- quit-game? ) {: | quit-game? :}
     5 1 do
-        (frame-map)
         clear-pages
         i 1 > if  i 1- page-text 0 draw-page  then
         i page-text width-pixels draw-page
@@ -780,7 +765,6 @@ CREATE LosePhrases
         i 4 = if SayControls then       \ the computer, as the key table arrives
         scroll-pages
         hold-page to quit-game?
-        (frame-map-clear)
         quit-game? if leave then
     loop
     quit-game?
@@ -790,7 +774,6 @@ CREATE LosePhrases
 \ spoken as it arrives, with the score and one more number filled in.
 : n>digits ( n -- c-addr u ) 0 <# # # # # # #> ;
 : ending {: addr len n sample -- :}
-    (frame-map)
     clear-pages
     addr len width-pixels draw-page
     Score n>digits  page-cols 5 -  9 draw-at
@@ -798,7 +781,6 @@ CREATE LosePhrases
     sample Say
     scroll-pages
     hold-page drop
-    (frame-map-clear)
     sdl-close ;
 
 : GameOver ( -- )   \ all lives lost: decks cleared is the level died on

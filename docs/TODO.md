@@ -245,11 +245,10 @@ once.
       and shows the pages inside it when asked for level 0. Whoever opens,
       closes.
 
-- [ ] **The intro draws tiles it then covers.** `display-instructions` draws
-      all twelve tile rows, then blits the page band over rows 2-9. The middle
-      128 tiles are drawn and immediately painted over, every frame. Costs
-      nothing visible at 30 fps; it is just work with no effect.
-      Done when: only the brick rows are drawn.
+- [x] **The intro draws tiles it then covers — DONE 2026-09-04.**
+      `(draw-frame)` draws the four brick rows straight to the screen, so the
+      pages no longer write a frame into the tile map, draw all twelve rows,
+      and clear the map again afterwards.
 
 ---
 
