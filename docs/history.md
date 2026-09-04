@@ -6,9 +6,19 @@ code.
 
 ## Lineage
 
-    "Joe W."                      HP-48 (first 20 levels) and TI-83 (last 5)
+    "HpDUSS"                      DsTaR, HP-48 library, 10 Oct 1995: the game
+                                    and its first 20 levels; on hpcalc.org,
+                                    binary only
+    Joe Wingbermuehle             DStar, TI-83, Z80 asm: the last 5 levels;
+                                    v1.6 of 24 May 1997 on ticalc.org, ten
+                                    levels, binary, "the same game as the
+                                    TI-92 Fargo version"; v2.6 (2000) has
+                                    source, whose title string reads
+                                    "by Joe W"
       -> Andrew Von Dollen          DStar v1.0, TI-86 calculator, 10 Oct 1997,
-                                    Z80 asm, source on ticalc.org
+                                    Z80 asm, source on ticalc.org; his readme
+                                    credits "Joe W." for both calculator
+                                    versions
       -> D Morris                   C conversion, "DStar Z88", in z88dk
       -> Stefano Bodrato            z88dk build for the Jupiter Ace
       -> Jupiter Ace Archive Team   title screen + key list, 2010
@@ -21,7 +31,10 @@ reached the TI-99/4A only with Mark Wills' port.
 **The level data is Von Dollen's 1997 table, byte for byte** — his `dstar.asm`,
 z88dk's `dstar.h` and the TurboForth file all begin level 1 with ball 17, box
 30, `%01010101` ×4, `%01000101`. His readme credits the levels themselves to
-Joe W.'s HP-48 and TI-83 versions.
+the HP-48 and TI-83 versions. The HP-48 library's readme describes the same
+rules in the same words — a dark ball that collects, a dark box that stops at
+clear balls — and is where the game begins; whether "HpDUSS" is Wingbermuehle
+is not stated anywhere.
 
 **The story text and the character art are Mark Wills' own work.** The Ace
 release's `info.txt` describes bubbles and a box — no hyperdrive, radiation or
@@ -64,8 +77,9 @@ carry no stated licence.
 
 ## Credits
 
-Porting is this game's whole history — five platforms, each crediting its
-predecessors.
+Porting is this game's whole history, one platform after another. From
+Von Dollen's 1997 port on, each version credits the ones before it; the two
+calculator originals name no predecessor, and neither names the other.
 
 ## Sources
 
@@ -85,3 +99,12 @@ predecessors.
   <https://www.ticalc.org/archives/files/fileinfo/19/1989.html>
 - The fbForth port, on the AtariAge fbForth thread:
   <https://forums.atariage.com/topic/210660-fbforth%E2%80%94ti-forth-with-file-based-block-io-post-1-updated-06052024/page/53/#comment-3534167>
+- The HP-48 original, DsTaR by "HpDUSS", 1995:
+  <https://www.hpcalc.org/details/912>. An independent search that found
+  nothing earlier, and notes the initials "CDK" drawn into three of its
+  levels: <https://www.moria.us/games/dstar/play>
+- The TI-83 version, DStar by Joe Wingbermuehle; v1.6 (1997):
+  <https://www.ticalc.org/archives/files/fileinfo/51/5128.html>; v2.6 (2000),
+  with source: <https://www.ticalc.org/archives/files/fileinfo/108/10888.html>,
+  and in his own GitHub collection of TI-83 programs, no licence file:
+  <https://github.com/joewing/ti83/tree/master/dstar>
