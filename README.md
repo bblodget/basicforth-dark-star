@@ -95,8 +95,7 @@ descends from a 1995 calculator game by way of a C conversion and the Jupiter
 Ace. The lineage, where the text and art come from, and what is known about
 their licences, is in [docs/history.md](docs/history.md).
 
-![Deck 12: the walls spell CDK, the 1995 designer's initials](images/dark-star-level12.png)
-
 The first 20 decks are decoded from the 1995 HP-48 library itself. Deck 12's
-walls spell "CDK"; the 1997 table, and everything built on it, carried one
-extra wall that filled in the D. This port puts it back the way it was drawn.
+walls spell "CDK" ([screenshot](images/dark-star-level12.png)); the 1997
+table, and everything built on it, carried one extra wall that filled in the
+D. This port puts it back the way it was drawn.
