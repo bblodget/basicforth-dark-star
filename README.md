@@ -98,4 +98,4 @@ their licences, is in [docs/history.md](docs/history.md).
 The first 20 decks are decoded from the 1995 HP-48 library itself. Deck 12's
 walls spell "CDK" ([screenshot](images/dark-star-level12.png)); the 1997
 table, and everything built on it, carried one extra wall that filled in the
-D. This port puts it back the way it was drawn.
+D. This port puts it back the way it was drawn in the 1995 original.
