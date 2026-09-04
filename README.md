@@ -1,19 +1,58 @@
 # Dark Star
 
-A puzzle game for [BasicForth](https://github.com/bblodget/BasicForth): collect
-every power cell on each of 25 decks, against a clock. Your robot slides until
-it hits something, so a second robot gets parked as a blocker to reach cells
-that are otherwise out of reach. Keyboard or gamepad; speech if the sound
-device opens.
+A sliding-robot puzzle game for [BasicForth](https://github.com/bblodget/BasicForth).
+Twenty-five decks, a clock on each, and two robots that only stop when they
+hit something.
 
-A port of Mark Wills' TurboForth version for the TI-99/4A. The lineage behind
-that, and where the text and art come from, is in `docs/history.md`.
+![Deck 3: the collector, the blocker, and the cells still to gather](images/dark-star-level3.png)
+
+## The game
+
+Your ship's hyperdrive has blown out. The power cells that would restore it
+are scattered across the 25 decks of the ship, and the radiation they give off
+is far too high for a human, so you direct two robots from a distance. Radio
+contact is poor: you can send a robot in any of the four directions, but you
+cannot stop it. It slides until it hits something.
+
+- **The collector** (the orange ball) gathers every cell it passes over. Only
+  a wall or the other robot stops it.
+- **The blocker** (the blue robot) gathers nothing, and stops at walls, the
+  collector, and cells. Park it where the collector needs something to stop
+  against.
+- Collect every cell on the deck to move to the next one. Time left on the
+  clock becomes bonus points.
+- The robots survive only so long in the radiation. When the clock runs out
+  you lose a team; you have three. If a team is stuck, press R to send a new
+  one and start the deck again.
+
+## Controls
+
+| action        | keyboard                     | gamepad     |
+|---------------|------------------------------|-------------|
+| move          | arrow keys, or W A S D       | d-pad       |
+| switch robot  | Enter or Space               | pad-south   |
+| pause         | P                            | pad-start   |
+| new team      | R                            | pad-north   |
+| quit          | Esc                          | pad-back    |
+
+A gamepad is picked up whenever it is plugged in. The game speaks if the sound
+device opens, and plays silently if it does not.
+
+## Try it
+
+With BasicForth installed and SDL3 available, clone this repo and, from its
+directory:
+
+    basicforth src/dark-star.fs
+    > dark-star
 
 ## Install
 
+To have it on the path as a command:
+
     ./install-package.sh
 
-Links `src/` into `~/.basicforth/lib/dark-star`, the docs page into
+That links `src/` into `~/.basicforth/lib/dark-star`, the help page into
 `~/.basicforth/docs/Packages/`, and the launcher into `~/.local/bin/dark-star`.
 
 ## Run
@@ -27,18 +66,23 @@ At the BasicForth prompt:
     require dark-star/dark-star.fs
     dark-star
 
+`0 game` shows the story and controls first; `3 game` starts at deck 3.
 `help dark-star::instructions` at the prompt once installed.
 
 ## Layout
 
     src/          the game; dark-star.fs is the entry, art.fs is generated
+    src/voice/    the rendered speech, and how each voice was made
     bin/          the launcher script
-    docs/         the help page, the intro text and its provenance, TODO
-    scripts/      udg2row.py, which generates art.fs from the TurboForth source
-    tmp/          upstream sources kept for reference — ignored by git; see
-                  tmp/README.md for what each is and where it came from
+    docs/         the help page, the story text and its provenance, TODO
+    scripts/      udg2row.py generates art.fs; render-mission.py renders
+                  Mission Control's lines
+    images/       screenshots
 
-## Status
+## History
 
-Playable and feature-complete, with the original's intro screens; a polish
-pass is in progress (`docs/TODO.md`). Not yet published — see `docs/history.md`.
+A port of Mark Wills' [TurboForth version of Dark
+Star](http://turboforth.net/fun/darkstar.html) for the TI-99/4A, which
+descends from a 1997 calculator game by way of a C conversion and the Jupiter
+Ace. The lineage, where the text and art come from, and what is known about
+their licences, is in `docs/history.md`.
