@@ -79,6 +79,14 @@ At the BasicForth prompt:
                   Mission Control's lines
     images/       screenshots
 
+## Licence
+
+This port's own work — the BasicForth code, the endings, Mission Control's
+lines, the screenshots — is under the GNU General Public License, version 2
+only ([LICENSE](LICENSE)), the same as BasicForth. The level table, the story
+text and the character art come from the earlier versions and carry no stated
+licence of their own; [docs/history.md](docs/history.md) says which is whose.
+
 ## History
 
 A port of Mark Wills' [TurboForth version of Dark

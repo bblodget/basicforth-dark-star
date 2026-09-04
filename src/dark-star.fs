@@ -1,3 +1,10 @@
+\ Dark Star for BasicForth
+\ Copyright (C) 2026 Brandon Blodget
+\ SPDX-License-Identifier: GPL-2.0-only
+\ The level table, story text and character art are inherited from earlier
+\ versions of the game and are not covered by that licence; docs/history.md
+\ records where each came from.
+
 require sdl3.fs
 require sound.fs
 require font-vga-8x8.fs

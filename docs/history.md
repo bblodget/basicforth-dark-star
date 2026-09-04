@@ -56,6 +56,12 @@ What the archive listing shows: the 2010 Ace release has circulated freely,
 with the site's permission, for fifteen years, and its credit screen names the
 chain. Precedent, not a grant.
 
+This port's own work is under the GNU General Public License, version 2 only
+(`LICENSE`), the same as BasicForth. That covers the BasicForth code, the
+endings, Mission Control's lines and the screenshots. It does not cover the
+level table, the story text or the character art, which are inherited and
+carry no stated licence.
+
 ## Credits
 
 Porting is this game's whole history — five platforms, each crediting its
