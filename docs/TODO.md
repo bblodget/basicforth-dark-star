@@ -1,8 +1,8 @@
 # Dark Star — TODO
 
-Finishing work on the BasicForth port. The game is feature-complete and
-playable, with the original's intro screens; what is left is one real bug and a
-pass over presentation.
+The BasicForth port is finished: playable start to finish, with the
+original's intro screens, its own endings, and the 1995 level table. Nothing
+here is open; the file records what was done, and why, item by item.
 
 Each item carries a **Done when** line, so "is it finished" has an observable
 answer rather than a judgement call.
@@ -220,25 +220,13 @@ once.
 
 ## Parity sweep
 
-A pass over `tmp/turboforth/darkstar-turboforth.fs` for anything the port
-dropped without
-deciding to. Words in the original with no counterpart here:
-
-| Original word    | Status                                                   |
-|------------------|----------------------------------------------------------|
-| `DarkStar`       | missing — the front end; see Content above                |
-| `SlideScreen`    | missing — story screens                                   |
-| `AnyKey`         | missing — story screens                                   |
-| `GetControlMode` | deliberately dropped — `on-start` probes instead          |
-| `BrickRows`      | missing — decorative brick border on the title screens    |
-| `Debounce`       | not needed — SDL delivers keydown events, not key state   |
-| `Delay`          | not needed — `sdl-fps` paces the frame                    |
-| `Tick`           | check — `Bonus` has a commented-out `\ Tick` where the    |
-|                  | original made a sound per bonus step                      |
-| UDG / `DrawIt`   | replaced — `art.fs` and `set-pos`/`Pos2Pixel`             |
-
-Done when: every row above is either implemented or has a written reason, and
-this table is deleted.
+- [x] **Every word of the TurboForth original accounted for — DONE
+      2026-09-05.** `DarkStar`, `SlideScreen`, `AnyKey` and `BrickRows` are
+      the intro (`dark-star`, `scroll-pages`, `hold-page`, `(draw-frame)`);
+      `GetControlMode` is deliberately dropped, the game probes for a pad;
+      `Debounce` and `Delay` are not needed, SDL delivers keydown events and
+      `sdl-fps` paces the frame; `Tick` is the two tones `Bonus` plays per
+      step; the UDG words and `DrawIt` are `art.fs` and `set-pos`/`Pos2Pixel`.
 
 ---
 
@@ -246,11 +234,10 @@ this table is deleted.
 
 - **Nothing in the BasicForth suites covers this game.** It lives outside the
   repo, so a rename in `sound.fs` or `pad.fs` has broken it twice with every
-  suite green. Smoke-test after pulling BasicForth:
+  suite green. Smoke-test after pulling BasicForth, from this directory, with
+  the new BasicForth on the path:
 
-      cd ~/Dev/BasicForth-3 && . ./setup.sh
-      cd ~/Dev/dark-star
-      printf 'require dark-star.fs\non-start\n1 Game\n' | \
+      printf 'require src/dark-star.fs\non-start\n1 game\n' | \
         SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy basicforth
 
 - **`grab` needs a live frame**, or it silently captures nothing — which is why
