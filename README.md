@@ -40,8 +40,13 @@ device opens, and plays silently if it does not.
 
 ## Quick Start
 
-With [BasicForth](https://github.com/bblodget/BasicForth#quick-install)
-installed, including its SDL3 library:
+Prerequisites: [BasicForth](https://github.com/bblodget/BasicForth#quick-install),
+and SDL3 for the window, sound and gamepad; on Debian or Ubuntu, including
+Raspberry Pi OS:
+
+    sudo apt install libsdl3-dev
+
+Then:
 
     git clone https://github.com/bblodget/basicforth-dark-star.git
     cd basicforth-dark-star
