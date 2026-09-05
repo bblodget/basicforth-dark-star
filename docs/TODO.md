@@ -7,11 +7,10 @@ here is open; the file records what was done, and why, item by item.
 Each item carries a **Done when** line, so "is it finished" has an observable
 answer rather than a judgement call.
 
-Reference: `tmp/turboforth/darkstar-turboforth.fs` is the TurboForth original,
-kept beside the port for exactly this purpose. Where the two disagree, the
-original is evidence
-of intent — not automatically the right answer, since some of its constraints
-(blocks, 40-column TI text, no SDL events) do not apply here.
+Reference: the TurboForth original, as listed on its page (see
+`history.md`). Where the two disagree, the original is evidence of intent —
+not automatically the right answer, since some of its constraints (blocks,
+40-column TI text, no SDL events) do not apply here.
 
 ---
 
@@ -25,8 +24,8 @@ of intent — not automatically the right answer, since some of its constraints
 
   The `THEN` that closes `Speech? IF` is placed *before*
   `4 RND CELLS + @ EXECUTE`, so when `Speech?` is false neither phrase table is
-  pushed and the `EXECUTE` runs on an empty stack. This is the original's bug
-  (`tmp/turboforth/darkstar-turboforth.fs:468`) carried over verbatim.
+  pushed and the `EXECUTE` runs on an empty stack. This is the original's bug,
+  in its `SayEnd`, carried over verbatim.
 
   It is not a rare path: `+voice` sets `0 to Speech?` the moment any WAV fails
   to load, so a checkout without `voice/`, or one bad file, kills the game at
@@ -121,7 +120,7 @@ What is left is what they *do*.
       `package.info`'s `Run:` both name it.
 
       The README now names it, with install and run sections; the old README,
-      which described the reference file, moved to `tmp/turboforth/` with it.
+      which described the reference file, went with that file.
       Done when: one word starts the game from a fresh `require`, and `README`
       says its name.
 
