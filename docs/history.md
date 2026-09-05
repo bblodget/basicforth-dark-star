@@ -1,8 +1,7 @@
 # Dark Star — history
 
-**Source: Mark Wills' page, <http://turboforth.net/fun/darkstar.html>**, which
-lists the intro as TurboForth blocks 2-6 in 64-column dumps below the game
-code.
+Where the game came from, what in this port is whose, and what is known about
+the licences.
 
 ## Lineage
 
@@ -62,13 +61,13 @@ manner of The Tinies, the 1991 Macintosh puzzle game by Atreid Concept
 (published by Loriciels), whose pieces likewise move only until they meet
 something. That is the earliest ancestor named by anyone in the chain.
 
-**The story text and the character art are Mark Wills' own work.** The Ace
-release's `info.txt` describes bubbles and a box — no hyperdrive, radiation or
-robots — and its title screen is credits plus a key list, so "Tile &
-instructions by JAAT" refers to that screen. Of the graphics, his page says:
-*"I didn't have access to the source code of the Ace version, but I copied the
-look and feel of the graphics, adding a timer element and 3 lives."* The UDGs
-are his drawings of the Ace designs; `art.fs` credits him correctly.
+**Mark Wills' TurboForth port added the story text and redrew the character
+art after the Ace designs.** The Ace release's `info.txt` describes bubbles
+and a box — no hyperdrive, radiation or robots — and its title screen is
+credits plus a key list, so "Tile & instructions by JAAT" refers to that
+screen. Of the graphics, his page says: *"I didn't have access to the source
+code of the Ace version, but I copied the look and feel of the graphics,
+adding a timer element and 3 lives."* `art.fs` credits him.
 
 This port's story pages are his blocks 2–4 as listed on his page, with two
 typos corrected. Page 4, the key table, is rewritten for this port's keys and
