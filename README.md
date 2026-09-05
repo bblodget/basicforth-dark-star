@@ -38,36 +38,18 @@ cannot stop it. It slides until it hits something.
 A gamepad is picked up whenever it is plugged in. The game speaks if the sound
 device opens, and plays silently if it does not.
 
-## Try it
+## Quick Start
 
-With BasicForth installed and SDL3 available, clone this repo and, from its
-directory:
+With [BasicForth](https://github.com/bblodget/BasicForth#quick-install)
+installed, including its SDL3 library:
 
+    git clone https://github.com/bblodget/basicforth-dark-star.git
+    cd basicforth-dark-star
     basicforth src/dark-star.fs
     > dark-star
 
-## Install
-
-To have it on the path as a command:
-
-    ./install-package.sh
-
-That links `src/` into `~/.basicforth/lib/dark-star`, the help page into
-`~/.basicforth/docs/Packages/`, and the launcher into `~/.local/bin/dark-star`.
-
-## Run
-
-From a shell:
-
-    dark-star
-
-At the BasicForth prompt:
-
-    require dark-star/dark-star.fs
-    dark-star
-
-`0 game` shows the story and controls first; `3 game` starts at deck 3.
-`help dark-star::instructions` at the prompt once installed.
+`dark-star` shows the story and controls, then deck 1. `3 game` skips
+straight to deck 3.
 
 ## Layout
 
