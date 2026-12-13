@@ -413,6 +413,13 @@ CREATE LosePhrases
     frame-end
     ;
 
+: StartTile ( tile col row -- )
+    \ put the ball or the robot on the tile it starts from. A cell coded on
+    \ that tile is covered before play begins and can never be collected, so
+    \ it leaves the count too. Level 2 has one, under the ball.
+    2DUP level-tile @ tile-orb = IF -1 +TO OrbCount THEN
+    level-tile ! ;
+
 : DecodeLevel ( level --)
     \ walk thru 38 bytes of level data, decoding, and drawing the screen
     \ level data is encoded in groups of 2 bits, as follows:
@@ -449,8 +456,8 @@ CREATE LosePhrases
         1 +TO Row
     LOOP
     DROP
-    tile-ball BallCol BallRow level-tile !    \ save ball pos in map
-    tile-Robot RobotCol RobotRow level-tile ! \ save robot pos in map
+    tile-ball BallCol BallRow StartTile       \ save ball pos in map
+    tile-Robot RobotCol RobotRow StartTile    \ save robot pos in map
     ;
 
 : CanMove? ( col row -- true/false )

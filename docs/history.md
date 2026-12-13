@@ -63,11 +63,13 @@ Perhaps CDK is a level designer's initials?
 for byte the same, all beginning level 1 with ball 17, box 30, `%01010101`
 ×4, `%01000101`. Seventeen of its first twenty levels are identical to the
 HP-48 library's, in the same order; three differ by one tile each (level 2
-lost a cell, levels 9 and 12 gained a wall). The wall added to level 12 sits
-in the middle of the D of CDK and fills it in, so that change looks like a
+lost a cell, levels 9 and 12 gained a wall). The cell level 2 lost lies on
+the square the ball starts from. The wall added to level 12 sits in the
+middle of the D of CDK and fills it in, so that change looks like a
 transcription slip. This port's table restores those three tiles: its first
 20 levels are the 1995 originals, its last five are Von Dollen's copy of the
-TI-83 ones.
+TI-83 ones. A cell on a square a piece starts from is not counted, so level 2
+asks for the ten that can be reached.
 
 **Mark Wills' TurboForth port added the story text and redrew the character
 art after the Ace designs.** The Ace release's `info.txt` describes bubbles
