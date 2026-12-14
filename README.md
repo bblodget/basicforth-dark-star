@@ -46,15 +46,27 @@ Raspberry Pi OS:
 
     sudo apt install libsdl3-dev
 
-Then:
+Then, with BasicForth v0.22.0 or newer:
+
+    chip add-source brandon https://github.com/bblodget/basicforth-packages
+    chip install dark-star
+    dark-star
+
+`chip add-source` asks before it trusts that list, and is needed once.
+`chip install` shows what it will link and asks; one of the links is the
+`dark-star` command, in `~/.local/bin`. `chip remove dark-star` takes the game
+out again.
+
+`dark-star` shows the story and controls, then deck 1.
+
+To run it from a clone instead, with nothing installed:
 
     git clone https://github.com/bblodget/basicforth-dark-star.git
     cd basicforth-dark-star
     basicforth src/dark-star.fs
     > dark-star
 
-`dark-star` shows the story and controls, then deck 1. `3 game` skips
-straight to deck 3.
+At that prompt, `3 game` skips straight to deck 3.
 
 ## Layout
 
